@@ -1,15 +1,20 @@
 #!/bin/bash
+## Stop at the first failing command, so a failed step (e.g. certbot) is not silently skipped
+set -euo pipefail
+
 DOMAINNAME=takai.rd.tuni.fi
-DEBIAN_FRONTEND=noninteractive
+## export, so that apt (started by this script and by install_docker.sh) sees it and never asks questions
+export DEBIAN_FRONTEND=noninteractive
 
 ## Run the other commands from the directory script exists inside of
 cd "$(dirname "$0")"
 
-## Run installer for docker (also does update and upgrade under the hood)
+## Run installer for docker (also runs apt update under the hood)
 ./install_docker.sh
 
 ## stop and remove not needed software (conflicting with nginx)
-systemctl stop apache2
+## (|| true - on a VPS without apache there is nothing to stop, which is fine)
+systemctl stop apache2 || true
 apt remove apache2 -y
 
 ## install the other needed software
@@ -27,8 +32,8 @@ systemctl start nginx
 ## install the systemd timer which renews the certificate every midnight
 ./install_cert_renewal_timer.sh
 
-## Create auto-deploy user
-useradd -u 1223 -m -d /home/auto-deploy auto-deploy
+## Create auto-deploy user (skipped if it already exists, so the script can be re-run)
+id -u auto-deploy > /dev/null 2>&1 || useradd -u 1223 -m -d /home/auto-deploy auto-deploy
 usermod -aG docker auto-deploy
 
 ## Generate keys for the deployment

@@ -5,9 +5,10 @@ USED_BRANCH=docker-deployment
 
 cd /home/auto-deploy/takaiwebsite
 
-echo "=== 0. Clone the repository with new changes ==="
-git pull
-git switch $USED_BRANCH
+echo "=== 0. Fetch new changes and move to the newest commit of $USED_BRANCH ==="
+git fetch origin
+## -B (re)creates the local branch at origin's commit, so this works even after a force-push
+git checkout -B "$USED_BRANCH" "origin/$USED_BRANCH"
 
 echo "=== 1. Building image in background (old container stays live) ==="
 docker compose build web
