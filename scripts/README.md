@@ -1,19 +1,29 @@
 ## Introduction
 
-We will discuss here how to allow for the automatic deployment of the Takai Website on a selected VPS.
-We assume that the on the VPS:
+Before You deploy the website, you need to initialize the VPS.
+To do so:
+- login as a root to the machine
+- clone the repo to some directory (only to use the scripts)
+- run the *fresh_vps_init.sh* script (make sure, you have unlocked ports 80 and 443 - HTTPS certificates depend on those)
+When the script finished:
+- copy the /home/auto-deploy/keys/main (a private key of the autodeploy user)
+- reboot the machine
+- login as the *auto-deploy*
+- clone the repo, and run the *scripts/first_deploy_website.sh*
+Congratulations, website should be up.
+To keep it in line with the repository, set production branch name (env *USED_BRANCH*) in *deploy_website.sh* script.
 
-- user _auto-deploy_ exists
-- user has home directory
-- the proper private key exists for the _auto-deploy_
+## Certificate renewal
+*fresh_vps_init.sh* installs a systemd timer (*takai-cert-renew.timer*) which runs `certbot renew` every midnight.
+Nginx is stopped only when the certificate is actually due for renewal (certbot needs port 80 for that), on other nights nothing happens.
+On a VPS which was initialized before this was added, run *scripts/install_cert_renewal_timer.sh* once as root.
+Check the timer with `systemctl list-timers takai-cert-renew.timer`.
 
 ## Preparing the autodeployment
-
-- git clone the repo into the home directory - so that it is in _/home/auto-deploy/takaiwebsite_
 - test the _deploy_website.sh_ by manually running it.
   - It should build Your docker image and run it
   - You should be able to preview the website on http://10.63.192.130:3000
-- prepare the _ssh_ environment in github, and add two variables - _SSH_USER_, _SSH_HOST_ and one secret, _KEY_.
+- prepare the _ssh_ environment in github, and add two variables - _SSH_USER_ (in our case *auto-deploy*), _SSH_HOST_ and one secret, _KEY_ (private key of *auto-deploy* user).
 - Take a look at workflow file - _.github/workflows/deploy.yml_, You can find example in this document. It already exists in the repo, but modify it if needed.
 
 ## Example deploy.yml
