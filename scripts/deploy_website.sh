@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-#cd /home/auto-deploy/takaiwebsite # removed temporarily
-cd /home/ng/Desktop/takai/takaiwebsite/
+cd /home/auto-deploy/takaiwebsite
 
 echo "=== 0. Clone the repository with new changes ==="
 git pull
