@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /home/auto-deploy/takaiwebsite
+#cd /home/auto-deploy/takaiwebsite # removed temporarily
+cd /home/ng/Desktop/takai/takaiwebsite/
+
+echo "=== 0. Clone the repository with new changes ==="
+git pull
 
 echo "=== 1. Building image in background (old container stays live) ==="
 docker compose build web
