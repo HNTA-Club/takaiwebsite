@@ -3,7 +3,7 @@ DOMAINNAME=takai.rd.tuni.fi
 DEBIAN_FRONTEND=noninteractive
 
 ## Run installer for docker (also does update and upgrade under the hood)
-./install-docker.sh
+./install_docker.sh
 
 ## install the other needed software
 apt install nginx certbot git
