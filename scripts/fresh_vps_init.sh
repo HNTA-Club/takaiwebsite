@@ -26,8 +26,8 @@ systemctl start nginx
 useradd -u 1223 -m -d /home/auto-deploy auto-deploy
 
 ## Generate keys for the deployment
-rm -rf keys/ 2> /dev/null
-mkdir keys/
-ssh-keygen -t rsa -b 8192 -f keys/auto-deploy -C auto-deploy -N ""
+rm -rf /home/auto-deploy/keys/ 2> /dev/null
+mkdir /home/auto-deploy/keys/
+ssh-keygen -t rsa -b 8192 -f /home/auto-deploy/keys/main -C auto-deploy -N ""
 mkdir -p /home/auto-deploy/.ssh
-cat keys/auto-deploy.pub >> /home/auto-deploy/.ssh/authorized_keys
+cat /home/auto-deploy/keys/main.pub >> /home/auto-deploy/.ssh/authorized_keys
