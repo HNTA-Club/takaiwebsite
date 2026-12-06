@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-USED_BRANCH=docker-deployment
+## Usage: deploy_website.sh [branch]
+## The GitHub workflow (.github/workflows/deploy.yml) passes the branch to deploy.
+## Run by hand without an argument, DEFAULT_BRANCH is deployed
+## (keep it the same as the branch in .github/workflows/deploy.yml).
+DEFAULT_BRANCH=docker-deployment
 
+USED_BRANCH=${1:-$DEFAULT_BRANCH}
 
 cd /home/auto-deploy/takaiwebsite
 
