@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
+USED_BRANCH=docker-deployment
+
 
 cd /home/auto-deploy/takaiwebsite
 
 echo "=== 0. Clone the repository with new changes ==="
 git pull
+git switch $USED_BRANCH
 
 echo "=== 1. Building image in background (old container stays live) ==="
 docker compose build web
