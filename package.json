@@ -15,7 +15,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.11",
+    "@astrojs/node": "^11.1.15",
     "@astrojs/react": "^7.1.4",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.7",
