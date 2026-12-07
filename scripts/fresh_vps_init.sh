@@ -2,7 +2,7 @@
 ## Stop at the first failing command, so a failed step (e.g. certbot) is not silently skipped
 set -euo pipefail
 
-DOMAINNAME=takai.rd.tuni.fi
+DOMAINNAME=takai.fi
 ## export, so that apt (started by this script and by install_docker.sh) sees it and never asks questions
 export DEBIAN_FRONTEND=noninteractive
 
