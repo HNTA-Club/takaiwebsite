@@ -1,0 +1,8 @@
+# Never copy these into the image: the build installs its own dependencies
+# and produces its own dist/
+node_modules
+dist
+.astro
+.git
+.env
+.env.*

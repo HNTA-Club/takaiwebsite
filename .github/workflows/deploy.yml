@@ -1,0 +1,32 @@
+name: Deploy at VPS
+
+# The production branch: every push to it is deployed. This is the only place
+# where it is set - the workflow passes it on to scripts/deploy_website.sh.
+# (GitHub does not allow variables in `on:`, so the name has to be written here.)
+on:
+  push:
+    branches:
+      - main
+
+# Only one deploy at a time. A push during a running deploy waits until it has
+# finished (if several pushes wait, only the newest one is deployed). A running
+# deploy is never cancelled, so the server is not left half-way through.
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ssh
+    steps:
+      - name: Run script on server
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.KEY }}" > ~/.ssh/key
+          chmod 600 ~/.ssh/key
+          ssh -i ~/.ssh/key -o StrictHostKeyChecking=accept-new \
+            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}" \
+            "/home/${{ vars.SSH_USER }}/takaiwebsite/scripts/deploy_website.sh $BRANCH"
