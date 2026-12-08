@@ -18,7 +18,7 @@ git checkout -B "$USED_BRANCH" "origin/$USED_BRANCH"
 echo "=== 1. Building image in background (old container stays live) ==="
 docker compose build web
 
-echo "=== 2. Recreating container instantly ==="
+echo "=== 2. Recreating container ==="
 docker compose up -d --no-deps web
 
 echo "=== 3. Cleaning up old images ==="

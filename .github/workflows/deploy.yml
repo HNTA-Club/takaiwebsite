@@ -6,7 +6,7 @@ name: Deploy at VPS
 on:
   push:
     branches:
-      - docker-deployment
+      - main
 
 # Only one deploy at a time. A push during a running deploy waits until it has
 # finished (if several pushes wait, only the newest one is deployed). A running

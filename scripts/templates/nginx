@@ -12,7 +12,7 @@ server {
   server_name {{DOMAINNAME}};
 
   location / {
-    # Proxy to screego
+    # Proxy to takaiwebsite
     proxy_pass         http://takaiwebsite;
     proxy_http_version 1.1;
 
