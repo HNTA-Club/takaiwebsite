@@ -6,6 +6,11 @@ services:
       network: host
     container_name: takai_app
     restart: always
+    # Docker runs rootless, so its networks (host2node too) live in the deploy user's
+    # own network namespace, which the host can't reach. nginx on the host reaches
+    # the website through this port, open only on the VPS itself (127.0.0.1).
+    ports:
+      - "127.0.0.1:3000:3000"
     networks:
       host2node:
         ipv4_address: 10.63.192.130

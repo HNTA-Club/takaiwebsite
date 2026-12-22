@@ -1,12 +1,13 @@
 name: Deploy at VPS
 
-# The production branch: every push to it is deployed. This is the only place
-# where it is set - the workflow passes it on to scripts/deploy_website.sh.
+# The production branch: every push to it is deployed. The workflow passes it on
+# to scripts/deploy_website.sh - keep DEFAULT_BRANCH there the same (it is used
+# when the script is run by hand).
 # (GitHub does not allow variables in `on:`, so the name has to be written here.)
 on:
   push:
     branches:
-      - main
+      - docker-deployment
 
 # Only one deploy at a time. A push during a running deploy waits until it has
 # finished (if several pushes wait, only the newest one is deployed). A running

@@ -8,6 +8,9 @@ DEFAULT_BRANCH=docker-deployment
 
 USED_BRANCH=${1:-$DEFAULT_BRANCH}
 
+## Docker runs rootless as this user (see setup_docker_rootless.sh) - use that daemon
+export DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
+
 cd /home/auto-deploy/takaiwebsite
 
 echo "=== 0. Fetch new changes and move to the newest commit of $USED_BRANCH ==="

@@ -34,7 +34,9 @@ systemctl start nginx
 
 ## Create auto-deploy user (skipped if it already exists, so the script can be re-run)
 id -u auto-deploy > /dev/null 2>&1 || useradd -u 1223 -m -d /home/auto-deploy auto-deploy
-usermod -aG docker auto-deploy
+## Docker runs as auto-deploy itself (rootless) - the user is not in the docker group,
+## which would give it the root docker daemon, and that is as much as root
+./setup_docker_rootless.sh
 
 ## Generate keys for the deployment
 rm -rf /home/auto-deploy/keys/ 2> /dev/null

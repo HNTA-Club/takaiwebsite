@@ -1,6 +1,6 @@
 ## Introduction
 
-Before You deploy the website, you need to initialize the VPS.
+Before You deploy the website, you need to initialize the VPS. It has to run Debian 13 (trixie) or newer.
 To do so:
 
 - login as a root to the machine
@@ -15,6 +15,23 @@ When the script finished:
 - clone the repo, and run _scripts/first_deploy_website.sh_ (it deploys _DEFAULT_BRANCH_ from _deploy_website.sh_, or the branch given as an argument, e.g. `scripts/first_deploy_website.sh main`)
 
 Congratulations, website should be up.
+
+## Docker
+
+Docker is installed only from the Debian repository (_install_docker.sh_), so it gets security updates with the rest of the system.
+It runs rootless: the docker daemon runs as the _auto-deploy_ user, as its systemd user service (_setup_docker_rootless.sh_ sets that up), and the system-wide docker daemon, which would run as root, is switched off.
+_auto-deploy_ has no root access - it is not in the _docker_ group and has no sudo.
+
+Because of that, the container's network (_10.63.192.128/30_ in _docker-compose.yml_) lives in _auto-deploy_'s own network namespace, which the host can't reach.
+The container publishes the website on `127.0.0.1:3000` (only reachable on the VPS itself), and nginx forwards to that.
+
+To use docker by hand, log in as _auto-deploy_ and run:
+
+```
+export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+docker ps
+systemctl --user status docker
+```
 
 ## Changing the production branch
 
@@ -37,7 +54,7 @@ Check the timer with `systemctl list-timers takai-cert-renew.timer`.
 
 - test the _deploy_website.sh_ by manually running it.
   - It should build Your docker image and run it
-  - You should be able to preview the website on http://10.63.192.130:3000
+  - You should be able to preview the website on the VPS, e.g. `curl http://127.0.0.1:3000`
 - prepare the _ssh_ environment in github, and add two variables - _SSH_USER_ (in our case _auto-deploy_), _SSH_HOST_ and one secret, _KEY_ (private key of _auto-deploy_ user).
 - Take a look at workflow file - _.github/workflows/deploy.yml_, You can find example in this document. It already exists in the repo, but modify it if needed.
 

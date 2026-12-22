@@ -1,5 +1,6 @@
 upstream takaiwebsite {
-  server 10.63.192.130:3000;
+  # the port the rootless container publishes on the VPS itself (docker-compose.yml)
+  server 127.0.0.1:3000;
 }
 
 server {
