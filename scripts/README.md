@@ -11,8 +11,7 @@ When the script finished:
 
 - copy the /home/auto-deploy/keys/main (a private key of the autodeploy user)
 - reboot the machine
-- login as the _auto-deploy_
-- clone the repo, and run _scripts/first_deploy_website.sh_ (it deploys _DEFAULT_BRANCH_ from _deploy_website.sh_, or the branch given as an argument, e.g. `scripts/first_deploy_website.sh main`)
+- login as root again, and run `scripts/first_deploy_website.sh docker-deployment` (the production branch) from the same clone - it switches to _auto-deploy_ by itself, clones that branch into _/home/auto-deploy/takaiwebsite_ and starts the website there
 
 Congratulations, website should be up.
 
