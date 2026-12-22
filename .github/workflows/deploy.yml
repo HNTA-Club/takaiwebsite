@@ -1,13 +1,15 @@
 name: Deploy at VPS
 
-# The production branch: every push to it is deployed. The workflow passes it on
-# to scripts/deploy_website.sh - keep DEFAULT_BRANCH there the same (it is used
-# when the script is run by hand).
-# The name is written twice in this file: here and in `if:` below.
-# (GitHub does not allow variables in `on:`, so the name has to be written here.)
+# The production branch is main: every push to it is deployed. The workflow passes
+# the branch on to scripts/deploy_website.sh - keep DEFAULT_BRANCH there the same
+# (it is used when the script is run by hand).
+# docker-deployment is deployed too, until it is merged into main - after the
+# merge, delete that branch and remove it here and in `if:` below.
+# (GitHub does not allow variables in `on:`, so the names have to be written here.)
 on:
   push:
     branches:
+      - main
       - docker-deployment
   # "Run workflow" button in the Actions tab: deploy again without pushing
   workflow_dispatch:
@@ -22,7 +24,7 @@ concurrency:
 jobs:
   deploy:
     # The button lets you pick any branch - deploy only the production branch
-    if: github.ref_name == 'docker-deployment'
+    if: github.ref_name == 'main' || github.ref_name == 'docker-deployment'
     runs-on: ubuntu-latest
     environment: ssh
     steps:

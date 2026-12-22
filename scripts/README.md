@@ -11,7 +11,7 @@ When the script finished:
 
 - copy the /home/auto-deploy/keys/main (a private key of the autodeploy user)
 - reboot the machine
-- login as root again, and run `scripts/first_deploy_website.sh docker-deployment` (the production branch) from the same clone - it switches to _auto-deploy_ by itself, clones that branch into _/home/auto-deploy/takaiwebsite_ and starts the website there
+- login as root again, and run `scripts/first_deploy_website.sh main` (the production branch - `docker-deployment` until it is merged into _main_) from the same clone - it switches to _auto-deploy_ by itself, clones that branch into _/home/auto-deploy/takaiwebsite_ and starts the website there
 
 Congratulations, website should be up.
 
@@ -42,6 +42,9 @@ systemctl --user status docker
 
 ## Changing the production branch
 
+The production branch is _main_. Until _docker-deployment_ is merged into _main_, pushes to _docker-deployment_ are deployed too.
+After the merge, delete _docker-deployment_ on GitHub and remove it from _.github/workflows/deploy.yml_ (`on.push.branches` and `if:`).
+
 The production branch is set in three places, keep them the same:
 
 - `on.push.branches` in _.github/workflows/deploy.yml_ - used by the automatic deploys, the workflow passes it to _deploy_website.sh_
@@ -49,7 +52,7 @@ The production branch is set in three places, keep them the same:
 - `DEFAULT_BRANCH` in _scripts/deploy_website.sh_ - used when the scripts are run by hand without a branch argument
 
 Every branch has its own copy of the workflow file, and a push uses the copy from the pushed branch.
-So when e.g. _main_ becomes the production branch, change `docker-deployment` to `main` in the workflow file on _main_, and stop pushing to the old branch.
+So when another branch becomes the production branch, change the workflow file on that branch, and stop pushing to the old one.
 
 ## Certificate renewal
 
@@ -70,6 +73,7 @@ Check the timer with `systemctl list-timers takai-cert-renew.timer`.
 
 The following example executes _/home/auto-deploy/takaiwebsite/scripts/deploy_website.sh <branch>_ EVERY time someone pushes the changes to the production branch.
 To deploy again without pushing, open the _Actions_ tab on GitHub, choose _Deploy at VPS_ and press _Run workflow_ (with the production branch selected - other branches are skipped).
+GitHub shows that button only when the workflow file is on _main_ (the repository's default branch), so it appears after the merge.
 Deploys never run at the same time - a push during a running deploy waits until it has finished.
 The environment _ssh_ should be created in github repo settings, and variables _SSH_USER_, _SSH_HOST_ have to be set, as well as secret _KEY_, that github can use to access the VPS - in order to execute deployment script.
 
@@ -79,6 +83,7 @@ name: Deploy at VPS
 on:
   push:
     branches:
+      - main
       - docker-deployment
   workflow_dispatch:
 
@@ -88,7 +93,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref_name == 'docker-deployment'
+    if: github.ref_name == 'main' || github.ref_name == 'docker-deployment'
     runs-on: ubuntu-latest
     environment: ssh
     steps:
