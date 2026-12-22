@@ -21,23 +21,32 @@ Congratulations, website should be up.
 Docker is installed only from the Debian repository (_install_docker.sh_), so it gets security updates with the rest of the system.
 It runs rootless: the docker daemon runs as the _auto-deploy_ user, as its systemd user service (_setup_docker_rootless.sh_ sets that up), and the system-wide docker daemon, which would run as root, is switched off.
 _auto-deploy_ has no root access - it is not in the _docker_ group and has no sudo.
+It still runs all docker commands itself, against its own daemon - no root needed for that.
 
 Because of that, the container's network (_10.63.192.128/30_ in _docker-compose.yml_) lives in _auto-deploy_'s own network namespace, which the host can't reach.
 The container publishes the website on `127.0.0.1:3000` (only reachable on the VPS itself), and nginx forwards to that.
 
-To use docker by hand, log in as _auto-deploy_ and run:
+Logged in as _auto-deploy_ (by hand or over ssh), docker works as usual:
 
 ```
-export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+# rebuild the image and rerun the container (what every automatic deploy does)
+~/takaiwebsite/scripts/deploy_website.sh
+
+# or the same by hand, without fetching new changes
+cd ~/takaiwebsite && docker compose up -d --build web
+
+# look around
 docker ps
+docker compose logs web
 systemctl --user status docker
 ```
 
 ## Changing the production branch
 
-The production branch is set in two places, keep them the same:
+The production branch is set in three places, keep them the same:
 
 - `on.push.branches` in _.github/workflows/deploy.yml_ - used by the automatic deploys, the workflow passes it to _deploy_website.sh_
+- `if:` of the deploy job in _.github/workflows/deploy.yml_ - stops the "Run workflow" button from deploying other branches
 - `DEFAULT_BRANCH` in _scripts/deploy_website.sh_ - used when the scripts are run by hand without a branch argument
 
 Every branch has its own copy of the workflow file, and a push uses the copy from the pushed branch.
@@ -61,6 +70,7 @@ Check the timer with `systemctl list-timers takai-cert-renew.timer`.
 ## Example deploy.yml
 
 The following example executes _/home/auto-deploy/takaiwebsite/scripts/deploy_website.sh <branch>_ EVERY time someone pushes the changes to the production branch.
+To deploy again without pushing, open the _Actions_ tab on GitHub, choose _Deploy at VPS_ and press _Run workflow_ (with the production branch selected - other branches are skipped).
 Deploys never run at the same time - a push during a running deploy waits until it has finished.
 The environment _ssh_ should be created in github repo settings, and variables _SSH_USER_, _SSH_HOST_ have to be set, as well as secret _KEY_, that github can use to access the VPS - in order to execute deployment script.
 
@@ -71,6 +81,7 @@ on:
   push:
     branches:
       - docker-deployment
+  workflow_dispatch:
 
 concurrency:
   group: deploy-vps
@@ -78,6 +89,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref_name == 'docker-deployment'
     runs-on: ubuntu-latest
     environment: ssh
     steps:

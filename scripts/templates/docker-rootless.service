@@ -1,0 +1,19 @@
+# Docker, run by auto-deploy instead of root (installed by setup_docker_rootless.sh)
+
+[Unit]
+Description=Docker (rootless)
+
+[Service]
+ExecStart=/usr/share/docker.io/contrib/dockerd-rootless.sh
+# where the programs it starts are (rootlesskit, dockerd)
+Environment=PATH=/usr/share/docker.io/contrib:/usr/sbin:/usr/bin:/sbin:/bin
+# systemd waits until Docker says it is ready
+Type=notify
+NotifyAccess=all
+# Docker manages its containers' resources itself
+Delegate=yes
+Restart=always
+
+[Install]
+# start at boot
+WantedBy=default.target

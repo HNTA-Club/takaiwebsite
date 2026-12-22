@@ -1,73 +1,62 @@
 #!/bin/bash
-## Sets up rootless Docker for the auto-deploy user: the docker daemon runs as
-## auto-deploy (not as root), as a systemd user service which also starts at boot.
-## Must be run as root, after install_docker.sh and after the auto-deploy user
-## exists (fresh_vps_init.sh does that). Can be run again.
+#
+# Makes Docker run as the auto-deploy user instead of root ("rootless Docker").
+#
+# auto-deploy gets its own Docker daemon, which runs as auto-deploy. Containers
+# it starts can't do more than auto-deploy itself can - so auto-deploy can build
+# and run the website without root, sudo or the docker group.
+#
+# Run as root, after install_docker.sh and after the auto-deploy user is created
+# (fresh_vps_init.sh does both).
 set -euo pipefail
+cd "$(dirname "$0")"
 
 DEPLOY_USER=auto-deploy
-DEPLOY_UID=$(id -u "$DEPLOY_USER")
-DEPLOY_HOME=$(getent passwd "$DEPLOY_USER" | cut -d: -f6)
-## Debian installs the rootless scripts here, outside of $PATH
-ROOTLESS_DIR=/usr/share/docker.io/contrib
+DEPLOY_UID=1223 # given to auto-deploy in fresh_vps_init.sh (useradd -u 1223)
+DEPLOY_HOME=/home/auto-deploy
+DOCKER_SOCKET=/run/user/$DEPLOY_UID/docker.sock # where auto-deploy's Docker listens
 
-echo "=== 1. Subordinate user/group ids for $DEPLOY_USER (the ids its containers run as) ==="
-## useradd normally adds them; if not, take the next free range after other users' ranges
-for f in /etc/subuid /etc/subgid; do
-  touch "$f"
-  if ! grep -q "^$DEPLOY_USER:" "$f"; then
-    start=$(awk -F: 'BEGIN { m = 100000 } { if ($2 + $3 > m) m = $2 + $3 } END { print m }' "$f")
-    echo "$DEPLOY_USER:$start:65536" >> "$f"
-  fi
-  grep "^$DEPLOY_USER:" "$f"
-done
+# Run a command as auto-deploy
+as_deploy_user() {
+  runuser -u "$DEPLOY_USER" -- "$@"
+}
 
-echo "=== 2. Let $DEPLOY_USER's services run without anyone logged in (and start at boot) ==="
+# Manage auto-deploy's own background services (its "systemd user services")
+deploy_user_systemctl() {
+  systemctl --user --machine="$DEPLOY_USER@" "$@"
+}
+
+echo "=== 0. Check that auto-deploy has a range of user ids for its containers ==="
+# Containers have their own users (e.g. root, node); rootless Docker maps them to
+# this range of ids in /etc/subuid and /etc/subgid. On Debian, useradd adds it.
+if ! grep -q "^$DEPLOY_USER:" /etc/subuid || ! grep -q "^$DEPLOY_USER:" /etc/subgid; then
+  echo "$DEPLOY_USER has no range in /etc/subuid or /etc/subgid" >&2
+  exit 1
+fi
+
+echo "=== 1. Let auto-deploy have background services ==="
+# Normally a user's services run only while the user is logged in.
+# "Linger" keeps them running all the time and starts them when the VPS boots.
 loginctl enable-linger "$DEPLOY_USER"
-## wait until the user's systemd instance and its D-Bus are up
-for _ in $(seq 1 30); do
-  [ -S "/run/user/$DEPLOY_UID/bus" ] && break
-  sleep 1
-done
+# start auto-deploy's service manager now (and wait until it is up)
+systemctl start "user@$DEPLOY_UID.service"
 
-echo "=== 3. systemd user service for the rootless docker daemon ==="
-## The same service dockerd-rootless-setuptool.sh would create. Debian's copy of that
-## tool can't be used as it is: it looks for the docker command in its own directory
-## ($ROOTLESS_DIR), where Debian doesn't install it, so it stops half-way.
-UNIT_DIR="$DEPLOY_HOME/.config/systemd/user"
-install -d -o "$DEPLOY_USER" -g "$DEPLOY_USER" "$DEPLOY_HOME/.config" "$DEPLOY_HOME/.config/systemd" "$UNIT_DIR"
-cat > "$UNIT_DIR/docker.service" <<EOF
-[Unit]
-Description=Docker Application Container Engine (Rootless)
-Documentation=https://docs.docker.com/go/rootless/
+echo "=== 2. Add Docker as a background service of auto-deploy ==="
+# the service file is templates/docker-rootless.service - see the comments there
+as_deploy_user mkdir -p "$DEPLOY_HOME/.config/systemd/user"
+cp templates/docker-rootless.service "$DEPLOY_HOME/.config/systemd/user/docker.service"
+chown "$DEPLOY_USER:$DEPLOY_USER" "$DEPLOY_HOME/.config/systemd/user/docker.service"
 
-[Service]
-Environment=PATH=$ROOTLESS_DIR:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-ExecStart=$ROOTLESS_DIR/dockerd-rootless.sh
-ExecReload=/bin/kill -s HUP \$MAINPID
-TimeoutSec=0
-RestartSec=2
-Restart=always
-StartLimitBurst=3
-StartLimitInterval=60s
-LimitNOFILE=infinity
-LimitNPROC=infinity
-LimitCORE=infinity
-TasksMax=infinity
-Delegate=yes
-Type=notify
-NotifyAccess=all
-KillMode=mixed
+echo "=== 3. Start Docker now, and at every boot ==="
+deploy_user_systemctl daemon-reload # makes systemd read the new service file
+deploy_user_systemctl enable --now docker
 
-[Install]
-WantedBy=default.target
-EOF
-chown "$DEPLOY_USER:$DEPLOY_USER" "$UNIT_DIR/docker.service"
+echo "=== 4. Point auto-deploy's docker command to its own Docker ==="
+# Without this, `docker` would look for the root Docker, which is switched off.
+# A "docker context" is a saved Docker address (stored in ~/.docker/config.json).
+# "|| true": when this script runs again, the context exists already - that's fine.
+as_deploy_user docker context create rootless --docker "host=unix://$DOCKER_SOCKET" || true
+as_deploy_user docker context use rootless
 
-echo "=== 4. Start it now and at every boot ==="
-systemctl --user --machine="$DEPLOY_USER@" daemon-reload
-systemctl --user --machine="$DEPLOY_USER@" enable --now docker.service
-
-echo "=== 5. Check that the rootless daemon answers ==="
-runuser -u "$DEPLOY_USER" -- env DOCKER_HOST="unix:///run/user/$DEPLOY_UID/docker.sock" \
-  docker version --format 'Docker {{.Server.Version}} running rootless as '"$DEPLOY_USER"
+echo "=== 5. Check that it works ==="
+as_deploy_user docker info --format "Docker {{.ServerVersion}} is running as $DEPLOY_USER"
