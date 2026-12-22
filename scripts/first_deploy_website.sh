@@ -25,8 +25,9 @@ as_auto_deploy() {
 cd /home/auto-deploy
 
 echo "=== 1. Clone the $BRANCH branch into /home/auto-deploy/takaiwebsite ==="
+## remove an old copy as root, so it goes away whoever owns it (e.g. after a run with sudo)
+rm -rf /home/auto-deploy/takaiwebsite
 ## --branch, because GitHub's default branch (main) doesn't have the deploy scripts
-as_auto_deploy rm -rf /home/auto-deploy/takaiwebsite
 as_auto_deploy git clone --branch "$BRANCH" https://github.com/HNTA-Club/takaiwebsite.git /home/auto-deploy/takaiwebsite
 
 echo "=== 2. Build and start the website ==="
