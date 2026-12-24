@@ -9,9 +9,10 @@ To do so:
 
 When the script finished:
 
-- copy the /home/auto-deploy/keys/main (a private key of the autodeploy user)
+- copy the /home/auto-deploy/keys/main (a private key of the autodeploy user) into the GitHub secret _KEY_ (see _Preparing the autodeployment_ below)
+- delete the key from the VPS: `rm -rf /home/auto-deploy/keys/` - GitHub keeps the only copy it needs. Running _fresh_vps_init.sh_ again makes a new key and the old one stops working.
 - reboot the machine
-- login as root again, and run `scripts/first_deploy_website.sh main` (the production branch - `docker-deployment` until it is merged into _main_) from the same clone - it switches to _auto-deploy_ by itself, clones that branch into _/home/auto-deploy/takaiwebsite_ and starts the website there
+- login as root again, and run `scripts/first_deploy_website.sh main` (the production branch) from the same clone - it switches to _auto-deploy_ by itself, clones that branch into _/home/auto-deploy/takaiwebsite_ and starts the website there
 
 Congratulations, website should be up.
 
@@ -42,8 +43,7 @@ systemctl --user status docker
 
 ## Changing the production branch
 
-The production branch is _main_. Until _docker-deployment_ is merged into _main_, pushes to _docker-deployment_ are deployed too.
-After the merge, delete _docker-deployment_ on GitHub and remove it from _.github/workflows/deploy.yml_ (`on.push.branches` and `if:`).
+The production branch is _main_.
 
 The production branch is set in three places, keep them the same:
 
@@ -73,7 +73,7 @@ Check the timer with `systemctl list-timers takai-cert-renew.timer`.
 
 The following example executes _/home/auto-deploy/takaiwebsite/scripts/deploy_website.sh <branch>_ EVERY time someone pushes the changes to the production branch.
 To deploy again without pushing, open the _Actions_ tab on GitHub, choose _Deploy at VPS_ and press _Run workflow_ (with the production branch selected - other branches are skipped).
-GitHub shows that button only when the workflow file is on _main_ (the repository's default branch), so it appears after the merge.
+GitHub shows that button only when the workflow file is on _main_ (the repository's default branch).
 Deploys never run at the same time - a push during a running deploy waits until it has finished.
 The environment _ssh_ should be created in github repo settings, and variables _SSH_USER_, _SSH_HOST_ have to be set, as well as secret _KEY_, that github can use to access the VPS - in order to execute deployment script.
 
@@ -84,7 +84,6 @@ on:
   push:
     branches:
       - main
-      - docker-deployment
   workflow_dispatch:
 
 concurrency:
@@ -93,20 +92,23 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref_name == 'main' || github.ref_name == 'docker-deployment'
+    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     environment: ssh
     steps:
       - name: Run script on server
         env:
           BRANCH: ${{ github.ref_name }}
+          KEY: ${{ secrets.KEY }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.KEY }}" > ~/.ssh/key
+          printf '%s\n' "$KEY" > ~/.ssh/key
           chmod 600 ~/.ssh/key
           ssh -i ~/.ssh/key -o StrictHostKeyChecking=accept-new \
-            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}" \
-            "/home/${{ vars.SSH_USER }}/takaiwebsite/scripts/deploy_website.sh $BRANCH"
+            "$SSH_USER@$SSH_HOST" \
+            "/home/$SSH_USER/takaiwebsite/scripts/deploy_website.sh $BRANCH"
 ```
 
-This file is already part of the repo, the description just acknowledges it's role
+This file is already part of the repo, the description just acknowledges its role.

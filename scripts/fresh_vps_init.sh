@@ -41,6 +41,16 @@ id -u auto-deploy > /dev/null 2>&1 || useradd -u 1223 -m -d /home/auto-deploy au
 ## Generate keys for the deployment
 rm -rf /home/auto-deploy/keys/ 2> /dev/null
 mkdir /home/auto-deploy/keys/
+## root-only: the private key must not be readable by auto-deploy or anyone else
+chmod 700 /home/auto-deploy/keys/
 ssh-keygen -t rsa -b 8192 -f /home/auto-deploy/keys/main -C auto-deploy -N ""
 mkdir -p /home/auto-deploy/.ssh
-cat /home/auto-deploy/keys/main.pub >> /home/auto-deploy/.ssh/authorized_keys
+## Overwrite (not append), so on a re-run the keys from earlier runs stop working
+cp /home/auto-deploy/keys/main.pub /home/auto-deploy/.ssh/authorized_keys
+chown -R auto-deploy:auto-deploy /home/auto-deploy/.ssh
+chmod 700 /home/auto-deploy/.ssh
+chmod 600 /home/auto-deploy/.ssh/authorized_keys
+
+echo
+echo "Done. Copy the private key /home/auto-deploy/keys/main into the GitHub secret KEY,"
+echo "then delete it from the VPS: rm -rf /home/auto-deploy/keys/"

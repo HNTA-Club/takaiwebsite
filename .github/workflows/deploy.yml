@@ -3,14 +3,11 @@ name: Deploy at VPS
 # The production branch is main: every push to it is deployed. The workflow passes
 # the branch on to scripts/deploy_website.sh - keep DEFAULT_BRANCH there the same
 # (it is used when the script is run by hand).
-# docker-deployment is deployed too, until it is merged into main - after the
-# merge, delete that branch and remove it here and in `if:` below.
-# (GitHub does not allow variables in `on:`, so the names have to be written here.)
+# (GitHub does not allow variables in `on:`, so the name has to be written here.)
 on:
   push:
     branches:
       - main
-      - docker-deployment
   # "Run workflow" button in the Actions tab: deploy again without pushing
   workflow_dispatch:
 
@@ -24,17 +21,20 @@ concurrency:
 jobs:
   deploy:
     # The button lets you pick any branch - deploy only the production branch
-    if: github.ref_name == 'main' || github.ref_name == 'docker-deployment'
+    if: github.ref_name == 'main'
     runs-on: ubuntu-latest
     environment: ssh
     steps:
       - name: Run script on server
         env:
           BRANCH: ${{ github.ref_name }}
+          KEY: ${{ secrets.KEY }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_HOST: ${{ vars.SSH_HOST }}
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.KEY }}" > ~/.ssh/key
+          printf '%s\n' "$KEY" > ~/.ssh/key
           chmod 600 ~/.ssh/key
           ssh -i ~/.ssh/key -o StrictHostKeyChecking=accept-new \
-            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}" \
-            "/home/${{ vars.SSH_USER }}/takaiwebsite/scripts/deploy_website.sh $BRANCH"
+            "$SSH_USER@$SSH_HOST" \
+            "/home/$SSH_USER/takaiwebsite/scripts/deploy_website.sh $BRANCH"

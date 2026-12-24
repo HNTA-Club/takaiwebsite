@@ -4,7 +4,6 @@ set -euo pipefail
 ## The GitHub workflow (.github/workflows/deploy.yml) passes the branch to deploy.
 ## Run by hand without an argument, DEFAULT_BRANCH is deployed
 ## (keep it the same as the branch in .github/workflows/deploy.yml).
-## Until docker-deployment is merged into main, run it as: deploy_website.sh docker-deployment
 DEFAULT_BRANCH=main
 
 USED_BRANCH=${1:-$DEFAULT_BRANCH}
