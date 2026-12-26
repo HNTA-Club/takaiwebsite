@@ -5,6 +5,7 @@ import type { MarkdownLayoutProps } from "astro";
 type Props = MarkdownLayoutProps<{
   coverImage?: string;
   coverAlt?: string;
+  toc?: boolean | string;
 }>;
 
 const { frontmatter, headings, file } = Astro.props;
@@ -19,8 +20,15 @@ const title = h1.text;
 const hasCover = Boolean(frontmatter.coverImage);
 const coverTitle = hasCover ? title : undefined;
 
+const tocHeadings = frontmatter.toc
+  ? headings.filter((h) => h.depth === 2)
+  : [];
+const hasToc = tocHeadings.length > 0;
+const tocTitle =
+  typeof frontmatter.toc === "string" ? frontmatter.toc : "On this page";
+
 let content = await Astro.slots.render("default");
-if (coverTitle) {
+if (coverTitle || hasToc) {
   content = content.replace(/<h1[\s>].*?<\/h1>/s, "");
 }
 ---
@@ -31,11 +39,52 @@ if (coverTitle) {
   coverAlt={frontmatter.coverAlt}
   coverTitle={coverTitle}
 >
-  <div
-    class:list={[
-      "md-content mx-auto max-w-3xl px-5 pb-5",
-      hasCover ? "pt-5" : "pt-30",
-    ]}
-    set:html={content}
-  />
+  {hasToc ? (
+    <div
+      class:list={[
+        "mx-auto max-w-6xl px-5 pb-12",
+        hasCover ? "pt-6" : "pt-24 md:pt-30",
+      ]}
+    >
+      {!coverTitle && (
+        <h1 class="text-text mb-6 max-w-3xl text-4xl font-bold">{title}</h1>
+      )}
+
+      <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-10">
+        <nav
+          aria-label={tocTitle}
+          class="border-border bg-code-bg/40 mb-8 rounded-xl border p-4 lg:sticky lg:top-26 lg:order-2 lg:mb-0 lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto"
+        >
+          <h2 class="text-text mb-3 text-xs font-bold tracking-wide uppercase">
+            {tocTitle}
+          </h2>
+          <ol class="border-border space-y-1 border-l-2 pl-3">
+            {tocHeadings.map((h) => (
+              <li>
+                <a
+                  href={`#${h.slug}`}
+                  class="text-text hover:bg-code-bg focus-visible:ring-primary block rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div
+          class="md-content max-w-3xl min-w-0 lg:order-1"
+          set:html={content}
+        />
+      </div>
+    </div>
+  ) : (
+    <div
+      class:list={[
+        "md-content mx-auto max-w-3xl px-5 pb-5",
+        hasCover ? "pt-5" : "pt-30",
+      ]}
+      set:html={content}
+    />
+  )}
 </Layout>
