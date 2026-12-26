@@ -1,4 +1,6 @@
 ---
+import ClubRoomMap from "../components/clubroom-map/ClubRoomMap.astro";
+import { ExternalLink } from "lucide-react";
 import Layout from "../layouts/Layout.astro";
 import "leaflet/dist/leaflet.css";
 ---
@@ -20,11 +22,7 @@ import "leaflet/dist/leaflet.css";
           <ExternalLink className="h-3 w-3" aria-hidden="true" />
         </a>
       </div>
-      <div id="map" style="height: 500px; z-index: 1;"></div>
-      <script>
-        import { initClubRoomMap } from "../components/clubroom-map/clubroom-map";
-        initClubRoomMap();
-      </script>
+      <ClubRoomMap />
     </div>
   </div>
 </Layout>
