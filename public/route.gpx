@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?><gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" creator="GraphHopper" version="1.1" xmlns:gh="https://graphhopper.com/public/schema/gpx/1.1">
+<metadata><copyright author="OpenStreetMap contributors"/><link href="http://graphhopper.com"><text>GraphHopper GPX</text></link><time>2026-12-26T16:01:01.797Z</time></metadata>
+<trk>
+<name>GraphHopper Track</name><desc></desc>
+<trkseg><trkpt lat="61.450135" lon="23.849737"><ele>142.0</ele></trkpt>
+<trkpt lat="61.450063" lon="23.849815"><ele>142.0</ele></trkpt>
+<trkpt lat="61.450110" lon="23.850029"><ele>142.2</ele></trkpt>
+<trkpt lat="61.450136" lon="23.850127"><ele>142.7</ele></trkpt>
+<trkpt lat="61.450158" lon="23.850142"><ele>142.8</ele></trkpt>
+<trkpt lat="61.450399" lon="23.851107"><ele>143.0</ele></trkpt>
+<trkpt lat="61.450401" lon="23.851115"><ele>143.0</ele></trkpt>
+<trkpt lat="61.450339" lon="23.851158"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449680" lon="23.851817"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449703" lon="23.851915"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449491" lon="23.852064"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449411" lon="23.852145"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449362" lon="23.852240"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449342" lon="23.852343"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449349" lon="23.852561"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449333" lon="23.852903"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449321" lon="23.853048"><ele>142.6</ele></trkpt>
+<trkpt lat="61.449331" lon="23.853519"><ele>141.5</ele></trkpt>
+<trkpt lat="61.449380" lon="23.854668"><ele>141.9</ele></trkpt>
+<trkpt lat="61.449501" lon="23.856570"><ele>142.9</ele></trkpt>
+<trkpt lat="61.449590" lon="23.856937"><ele>143.0</ele></trkpt>
+<trkpt lat="61.449645" lon="23.857183"><ele>142.3</ele></trkpt>
+<trkpt lat="61.449680" lon="23.857329"><ele>142.0</ele></trkpt>
+<trkpt lat="61.449694" lon="23.857386"><ele>142.0</ele></trkpt>
+<trkpt lat="61.449707" lon="23.857441"><ele>141.9</ele></trkpt>
+<trkpt lat="61.449729" lon="23.857533"><ele>141.7</ele></trkpt>
+<trkpt lat="61.449764" lon="23.857552"><ele>141.3</ele></trkpt>
+<trkpt lat="61.450191" lon="23.859393"><ele>140.0</ele></trkpt>
+<trkpt lat="61.450206" lon="23.859378"><ele>140.1</ele></trkpt>
+<trkpt lat="61.450278" lon="23.859303"><ele>140.2</ele></trkpt>
+</trkseg></trk>
+</gpx>

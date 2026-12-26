@@ -1,0 +1,28 @@
+---
+import ClubRoomMap from "../components/clubroom-map/ClubRoomMap.astro";
+import { ExternalLink } from "lucide-react";
+import Layout from "../layouts/Layout.astro";
+import "leaflet/dist/leaflet.css";
+---
+
+<Layout title="Guide to the club room">
+  <div class="px-5 pt-24 md:pt-30 pb-3">
+    <div class="max-w-344 mx-auto space-y-4 antialiased">
+      <div>
+        <h1 class="text-2xl font-bold md:text-3xl">
+          How to get to the club room
+        </h1>
+        <a
+          href="/video-to-club-room.mp4"
+          target="_blank"
+          rel="noreferrer"
+          class="text-primary mt-2 inline-flex items-center gap-1 text-xs font-medium hover:underline"
+        >
+          Video guide
+          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+        </a>
+      </div>
+      <ClubRoomMap />
+    </div>
+  </div>
+</Layout>
