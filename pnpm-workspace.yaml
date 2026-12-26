@@ -15,3 +15,5 @@ overrides:
   # for the @emnapi/runtime peer, which crashes `astro check`.
   # Remove this override when this is fixed
   "@emnapi/runtime": 1.11.3
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
+  domutils@>=1.0.0 <=4.0.2: ^4.1.0
