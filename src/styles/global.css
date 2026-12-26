@@ -60,6 +60,12 @@
       @apply text-text mt-6 text-xl font-semibold;
     }
 
+    h2,
+    h3,
+    h4 {
+      scroll-margin-top: 6.5rem;
+    }
+
     a {
       @apply text-primary hover:text-primary-strong underline underline-offset-2;
     }
@@ -113,6 +119,41 @@
     td {
       @apply border-border border-b px-3 py-2;
     }
+
+    details {
+      @apply border-border rounded-xl border px-4 py-3;
+      border-left: 3px solid var(--color-secondary);
+      background-color: color-mix(
+        in srgb,
+        var(--color-code-bg) 45%,
+        var(--color-bg)
+      );
+    }
+
+    :where(details) > * + * {
+      @apply mt-4;
+    }
+
+    details > summary {
+      @apply text-secondary-strong focus-visible:outline-primary cursor-pointer rounded font-semibold focus-visible:outline-2 focus-visible:outline-offset-2;
+    }
+
+    details > summary + h3 {
+      @apply mt-4;
+    }
+
+    @media (max-width: 639px) {
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
