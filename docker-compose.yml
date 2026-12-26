@@ -4,6 +4,8 @@ services:
       context: .
       dockerfile: Dockerfile
       network: host
+    # name of the built image (deploy_website.sh keeps the previous one as takaiwebsite-web:previous)
+    image: takaiwebsite-web
     container_name: takai_app
     restart: always
     # Docker runs rootless, so its networks (host2node too) live in the deploy user's
@@ -18,6 +20,24 @@ services:
       - NODE_ENV=production
       - HOST=0.0.0.0
       - PORT=3000
+    # Is the website answering? deploy_website.sh waits for this before it calls a deploy
+    # successful. The image has no curl, so node itself asks for the front page.
+    # (Not /karaoke - that page depends on Google Sheets, and a slow Google is no broken deploy.)
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      # while starting: check every 2s, failures in the first 30s don't count
+      start_period: 30s
+      start_interval: 2s
+      # afterwards: every 30s, unhealthy after 3 failures in a row
+      interval: 30s
+      timeout: 5s
+      retries: 3
 networks:
   host2node:
     driver: bridge

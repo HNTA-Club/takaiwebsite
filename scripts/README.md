@@ -25,6 +25,10 @@ It still runs all docker commands itself, against its own daemon - no root neede
 Because of that, the container's network (_10.63.192.128/30_ in _docker-compose.yml_) lives in _auto-deploy_'s own network namespace, which the host can't reach.
 The container publishes the website on `127.0.0.1:3000` (only reachable on the VPS itself), and nginx forwards to that.
 
+Every deploy waits until the new container answers (the healthcheck in _docker-compose.yml_ asks for the front page).
+If it doesn't answer within 2 minutes, the deploy fails - the GitHub run turns red - and the previous version is started again, so the website stays up.
+`docker ps` shows `(healthy)` next to a working container.
+
 Logged in as _auto-deploy_ (by hand or over ssh), docker works as usual:
 
 ```
@@ -55,6 +59,17 @@ Every branch has its own copy of the workflow file, and a push uses the copy fro
 So when another branch becomes the production branch, change the workflow file on that branch, and stop pushing to the old one.
 
 ## Certificate renewal
+
+The certificate covers both _takai.fi_ and _www.takai.fi_, nginx redirects _www.takai.fi_ (and plain http) to _https://takai.fi_.
+On a VPS which was initialized before _www_ was added, run once as root:
+
+```
+systemctl stop nginx
+certbot certonly --standalone -d takai.fi -d www.takai.fi --expand --agree-tos -n
+systemctl start nginx
+sed 's/{{DOMAINNAME}}/takai.fi/g' /home/auto-deploy/takaiwebsite/scripts/templates/nginx > /etc/nginx/sites-enabled/takaiwebsite
+nginx -t && systemctl reload nginx
+```
 
 _fresh_vps_init.sh_ installs a systemd timer (_takai-cert-renew.timer_) which runs `certbot renew` every midnight.
 Nginx is stopped only when the certificate is actually due for renewal (certbot needs port 80 for that), on other nights nothing happens.

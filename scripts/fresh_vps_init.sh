@@ -25,8 +25,9 @@ sed 's/{{DOMAINNAME}}/'$DOMAINNAME'/g' templates/nginx > /etc/nginx/sites-enable
 
 ## Now we are going to request for the certificate, for than we need to stop nginx
 systemctl stop nginx
-## then do ask for certificate
-certbot certonly --standalone -d $DOMAINNAME --agree-tos -n
+## then do ask for certificate - one certificate for both takai.fi and www.takai.fi
+## (--expand: if a takai.fi certificate already exists, www is added to it instead of making a second one)
+certbot certonly --standalone -d $DOMAINNAME -d www.$DOMAINNAME --expand --agree-tos -n
 ## and enable back nginx
 systemctl start nginx
 ## install the systemd timer which renews the certificate every midnight

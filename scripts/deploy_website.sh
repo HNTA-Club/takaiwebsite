@@ -20,10 +20,20 @@ git fetch origin
 git checkout -B "$USED_BRANCH" "origin/$USED_BRANCH"
 
 echo "=== 1. Building image in background (old container stays live) ==="
+## keep the image that runs now, to go back to it if the new one doesn't work
+## (|| true: on the very first deploy there is no image yet)
+docker tag takaiwebsite-web takaiwebsite-web:previous || true
 docker compose build web
 
-echo "=== 2. Recreating container ==="
-docker compose up -d --no-deps web
+echo "=== 2. Recreating container and waiting until the website answers ==="
+## --wait: wait for the healthcheck in docker-compose.yml (at most 120s)
+if ! docker compose up -d --wait --wait-timeout 120 --no-deps web; then
+  echo "!!! The new version doesn't answer - going back to the previous one" >&2
+  docker tag takaiwebsite-web:previous takaiwebsite-web
+  docker compose up -d --no-deps web
+  ## the deploy still failed: the GitHub run turns red
+  exit 1
+fi
 
-echo "=== 3. Cleaning up old images ==="
+echo "=== 3. Cleaning up old images (only reached when the new version works) ==="
 docker image prune -f

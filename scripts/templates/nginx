@@ -10,8 +10,6 @@ server {
   ssl_certificate     /etc/letsencrypt/live/{{DOMAINNAME}}/fullchain.pem;
   ssl_certificate_key /etc/letsencrypt/live/{{DOMAINNAME}}/privkey.pem;
 
-  server_name {{DOMAINNAME}};
-
   location / {
     # Proxy to takaiwebsite
     proxy_pass         http://takaiwebsite;
@@ -33,10 +31,23 @@ server {
   }
 }
 
+# https://www.{{DOMAINNAME}} only redirects to https://{{DOMAINNAME}}
+# (the certificate covers both names, see fresh_vps_init.sh)
+server {
+
+  listen              443 ssl;
+  server_name         www.{{DOMAINNAME}};
+  ssl_certificate     /etc/letsencrypt/live/{{DOMAINNAME}}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/{{DOMAINNAME}}/privkey.pem;
+
+  return 301 https://{{DOMAINNAME}}$request_uri;
+}
+
+# plain http on both names goes straight to https://{{DOMAINNAME}}
 server {
     listen 80;
 
-    server_name {{DOMAINNAME}};
+    server_name {{DOMAINNAME}} www.{{DOMAINNAME}};
 
-    return 301 https://$host$request_uri;
+    return 301 https://{{DOMAINNAME}}$request_uri;
 }
