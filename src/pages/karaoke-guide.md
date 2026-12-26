@@ -31,11 +31,11 @@ Open any collapsible section along the way for shortcuts, tips, and troubleshoot
 
 ## Required Software
 
-| Tool                       | Purpose                                                             | Download                                                                      |
-| :------------------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------- |
-| **TaKAi's UltraStar Creator** | Media download, stem separation, lyrics splitting, and base `.txt`. | [HNTA-Club/UltraStar-Creator](https://github.com/HNTA-Club/UltraStar-Creator) |
-| **Yass Reloaded**          | Fine-tuning note timing, line breaks, and optional pitch tweaks.    | [DoubleDee73/Yass-Reloaded](https://github.com/DoubleDee73/Yass-Reloaded/releases)             |
-| **UltraStar Pitch**        | Automatic pitch detection from the song audio. <br><br> **Note:** This guide covers only the pre-v2 use for the final pitch adjustment. v2.x is capable to much more!                      | [paradigmn/ultrastar_pitch](https://github.com/paradigmn/ultrastar_pitch/releases#release-v1.0.0)                        |
+| Tool                          | Purpose                                                                                                                                                               | Download                                                                                          |
+| :---------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| **TaKAi's UltraStar Creator** | Media download, stem separation, lyrics splitting, and base `.txt`.                                                                                                   | [HNTA-Club/UltraStar-Creator](https://github.com/HNTA-Club/UltraStar-Creator)                     |
+| **Yass Reloaded**             | Fine-tuning note timing, line breaks, and optional pitch tweaks.                                                                                                      | [DoubleDee73/Yass-Reloaded](https://github.com/DoubleDee73/Yass-Reloaded/releases)                |
+| **UltraStar Pitch**           | Automatic pitch detection from the song audio. <br><br> **Note:** This guide covers only the pre-v2 use for the final pitch adjustment. v2.x is capable to much more! | [paradigmn/ultrastar_pitch](https://github.com/paradigmn/ultrastar_pitch/releases#release-v1.0.0) |
 
 **Optional tools:** **Vocaluxe** ([vocaluxe.org](https://www.vocaluxe.org/)) to test-play your song _(native Linux support is still in progress)_, and a text editor such as **VS Code** ([code.visualstudio.com](https://code.visualstudio.com/)) or **Notepad++** ([notepad-plus-plus.org](https://notepad-plus-plus.org/)) for adding medley tags or occasional manual `.txt` edits.
 
@@ -54,7 +54,7 @@ Open any collapsible section along the way for shortcuts, tips, and troubleshoot
 
 ## Step 1: Media, Lyrics & Base File (TaKAi's UltraStar Creator)
 
-The club's fork of **UltraStar Creator** handles downloading, file preparation / stem separation (*video file/link with audio --> normal audio, muted video, vocals-only track, instrumental-only track*), Japanese/English lyrics splitting, header tags, and rough beat tapping in one place. This guide was written with [v2.1.0-takai.3](https://github.com/HNTA-Club/UltraStar-Creator/releases/tag/v2.1.0-takai.3) in mind but the newer versions should vary only slightly.
+The club's fork of **UltraStar Creator** handles downloading, file preparation / stem separation (_video file/link with audio --> normal audio, muted video, vocals-only track, instrumental-only track_), Japanese/English lyrics splitting, header tags, and rough beat tapping in one place. This guide was written with [v2.1.0-takai.3](https://github.com/HNTA-Club/UltraStar-Creator/releases/tag/v2.1.0-takai.3) in mind but the newer versions should vary only slightly.
 
 1. **First-time setup:** Launch UltraStar Creator. In the **Welcome to UltraStar Creator** popup, enter your **Creator Name** (auto-fills `#CREATOR`) and pick your **Songs Folder**, then click **Save & Continue**.
 2. **Prepare media & stems:** Click **Prepare Media…** in the left **Song Header** pane (or drag & drop a video/audio file into the window).
@@ -134,20 +134,21 @@ This is where most of your song-making time goes—turning rough taps into crisp
 
 ### Essential Shortcuts
 
-| Key Combination            | Action                                                                  |
-| :------------------------- | :---------------------------------------------------------------------- |
-| `Ctrl` + `Left` / `Right`  | Move note **start beat**.                                               |
-| `Alt` + `Left` / `Right`   | Adjust note **end beat / length**.                                      |
-| `Shift` + `Left` / `Right` | Move entire note without changing length.                               |
-| `Ctrl` + `A`               | Select all notes in the row |
-| `Space`                    | Play audio over selected note(s) (or from cursor if no note selected).  |
-| `P`                        | Play audio for the current line.                                        |
-| `B` / `Shift+B`            | Play audio right **before** the selection (`Shift` for a wider window). |
-| `N` / `Shift+N`            | Play audio right **after** the selection (`Shift` for a wider window).  |
-| `F4`                       | Toggle inline lyric editing mode (top-right lyrics panel).              |
-| `Ctrl` (+ `Shift`) + `Up` / `Down` | Move the selected notes **up or down** (for an octave) in the pitch lane.               |
+| Key Combination                    | Action                                                                    |
+| :--------------------------------- | :------------------------------------------------------------------------ |
+| `Ctrl` + `Left` / `Right`          | Move note **start beat**.                                                 |
+| `Alt` + `Left` / `Right`           | Adjust note **end beat / length**.                                        |
+| `Shift` + `Left` / `Right`         | Move entire note without changing length.                                 |
+| `Ctrl` + `A`                       | Select all notes in the row                                               |
+| `Space`                            | Play audio over selected note(s) (or from cursor if no note selected).    |
+| `P`                                | Play audio for the current line.                                          |
+| `B` / `Shift+B`                    | Play audio right **before** the selection (`Shift` for a wider window).   |
+| `N` / `Shift+N`                    | Play audio right **after** the selection (`Shift` for a wider window).    |
+| `F4`                               | Toggle inline lyric editing mode (top-right lyrics panel).                |
+| `Ctrl` (+ `Shift`) + `Up` / `Down` | Move the selected notes **up or down** (for an octave) in the pitch lane. |
 
 ### Two Schools of Mapping
+
 There is no single "correct" way to map songs. Some people stick strictly to the vocal melody which sounds more like the original singer, while others stick more strictly to the tempo e.g. by aiming to start notes on the beat. The former is truer to the singer's performance and is relatively simple to map following the waveform of the `#VOCALS` track. On the flipside it doesn't look nearly as clean.
 
 ### Timing Rules of Thumb
@@ -159,7 +160,7 @@ There is no single "correct" way to map songs. Some people stick strictly to the
 ### Handy Editing Tricks & Error Panel
 
 - **Split/join & `~`:** Use split/join to fix missed syllables, or add `~` when a syllable slides across notes (like `yo-o`).
-- **Errors panel (bottom-left):** If you moved the very first note, fix the `non-0 first beat` error here so Yass updates `#GAP`. In general, auto-fix solves most problems e.g. with line breaks, though sometimes the song just *has* short line breaks.s
+- **Errors panel (bottom-left):** If you moved the very first note, fix the `non-0 first beat` error here so Yass updates `#GAP`. In general, auto-fix solves most problems e.g. with line breaks, though sometimes the song just _has_ short line breaks.s
 
 </details>
 
@@ -209,7 +210,7 @@ There is no single "correct" way to map songs. Some people stick strictly to the
 
 ## Step 5: Testing & Submission
 
-1. **Test in Vocaluxe _(optional but recommended)_:** Copy your song folder into Vocaluxe's `songs` directory, launch Vocaluxe, and verify audio sync, line wrapping, and crash-free playback. _(Native Linux support for Vocaluxe is still in progress.)_ <br>*If you're a techie*, you can clone and build [our custom version, Megaluxe from our GitHub](https://github.com/HNTA-Club/Megaluxe). Currently there's no CI/CD workflow for it, though, and the testing experience won't differ between it and the vanilla version.
+1. **Test in Vocaluxe _(optional but recommended)_:** Copy your song folder into Vocaluxe's `songs` directory, launch Vocaluxe, and verify audio sync, line wrapping, and crash-free playback. _(Native Linux support for Vocaluxe is still in progress.)_ <br>_If you're a techie_, you can clone and build [our custom version, Megaluxe from our GitHub](https://github.com/HNTA-Club/Megaluxe). Currently there's no CI/CD workflow for it, though, and the testing experience won't differ between it and the vanilla version.
 2. **Pack as a `.zip`:** Compress the entire song folder into a `.zip` archive.
 3. **Submit your song:**
    - **If you have board Drive access:** Upload the `.zip` to `Ajattomat > Karaokebiisit UltraStar/Vocaluxe` and fill out the form in `Ylläpidettävät > karaoke`.
