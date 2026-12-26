@@ -1,0 +1,53 @@
+upstream takaiwebsite {
+  # the port the rootless container publishes on the VPS itself (docker-compose.yml)
+  server 127.0.0.1:3000;
+}
+
+server {
+
+  listen              443 ssl;
+  server_name         {{DOMAINNAME}};
+  ssl_certificate     /etc/letsencrypt/live/{{DOMAINNAME}}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/{{DOMAINNAME}}/privkey.pem;
+
+  location / {
+    # Proxy to takaiwebsite
+    proxy_pass         http://takaiwebsite;
+    proxy_http_version 1.1;
+
+    # Set headers for proxying WebSocket
+    proxy_set_header   Upgrade $http_upgrade;
+    proxy_set_header   Connection "upgrade";
+    proxy_redirect     http:// $scheme://;
+
+    # Set proxy headers
+    proxy_set_header   X-Real-IP $remote_addr;
+    proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header   X-Forwarded-Proto http;
+
+    # The proxy must preserve the host because screego verifies it with the origin
+    # for WebSocket connections
+    proxy_set_header   Host $http_host;
+  }
+}
+
+# https://www.{{DOMAINNAME}} only redirects to https://{{DOMAINNAME}}
+# (the certificate covers both names, see fresh_vps_init.sh)
+server {
+
+  listen              443 ssl;
+  server_name         www.{{DOMAINNAME}};
+  ssl_certificate     /etc/letsencrypt/live/{{DOMAINNAME}}/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/{{DOMAINNAME}}/privkey.pem;
+
+  return 301 https://{{DOMAINNAME}}$request_uri;
+}
+
+# plain http on both names goes straight to https://{{DOMAINNAME}}
+server {
+    listen 80;
+
+    server_name {{DOMAINNAME}} www.{{DOMAINNAME}};
+
+    return 301 https://{{DOMAINNAME}}$request_uri;
+}
