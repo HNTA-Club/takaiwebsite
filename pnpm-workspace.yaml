@@ -2,9 +2,19 @@ allowBuilds:
   esbuild: true
   sharp: true
 minimumReleaseAgeExclude:
-  - astro@7.2.0
+  - astro@7.2.0 || 7.5.3
+  - "@astrojs/internal-helpers@0.14.1"
+  - "@astrojs/markdown-satteri@0.5.1"
+  - "@astrojs/node@11.2.2"
+  - "@astrojs/react-renderer@0.1.6"
+  - "@astrojs/react@7.1.11"
+  - "@astrojs/runtime@0.1.5"
+  - "@astrojs/vite-plugin-astro@0.1.8"
 overrides:
   # @astrojs/astro2tsx pins @emnapi/core 1.x but pnpm auto-installs a 2.0 beta
   # for the @emnapi/runtime peer, which crashes `astro check`.
   # Remove this override when this is fixed
   "@emnapi/runtime": 1.11.3
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
+  domutils@>=1.0.0 <=4.0.2: ^4.1.0
+  "@astrojs/astro2tsx": 0.1.5
