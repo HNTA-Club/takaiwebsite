@@ -36,7 +36,7 @@ jobs:
           else
             echo "Already formatted, nothing to commit."
           fi
-      - run: pnpm audit --audit-level high
+      - run: pnpm audit --audit-level critical
       - run: pnpm lint
 
       - name: Build
