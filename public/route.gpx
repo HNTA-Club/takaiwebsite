@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?><gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" creator="GraphHopper" version="1.1" xmlns:gh="https://graphhopper.com/public/schema/gpx/1.1">
-<metadata><copyright author="OpenStreetMap contributors"/><link href="http://graphhopper.com"><text>GraphHopper GPX</text></link><time>2026-12-26T16:01:01.797Z</time></metadata>
+<metadata><copyright author="OpenStreetMap contributors"/><link href="http://graphhopper.com"><text>GraphHopper GPX</text></link><time>2026-12-26T15:51:45.603Z</time></metadata>
 <trk>
 <name>GraphHopper Track</name><desc></desc>
-<trkseg><trkpt lat="61.450135" lon="23.849737"><ele>142.0</ele></trkpt>
+<trkseg><trkpt lat="61.450136" lon="23.849737"><ele>142.0</ele></trkpt>
 <trkpt lat="61.450063" lon="23.849815"><ele>142.0</ele></trkpt>
 <trkpt lat="61.450110" lon="23.850029"><ele>142.2</ele></trkpt>
 <trkpt lat="61.450136" lon="23.850127"><ele>142.7</ele></trkpt>
@@ -29,8 +29,8 @@
 <trkpt lat="61.449707" lon="23.857441"><ele>141.9</ele></trkpt>
 <trkpt lat="61.449729" lon="23.857533"><ele>141.7</ele></trkpt>
 <trkpt lat="61.449764" lon="23.857552"><ele>141.3</ele></trkpt>
-<trkpt lat="61.450191" lon="23.859393"><ele>140.0</ele></trkpt>
-<trkpt lat="61.450206" lon="23.859378"><ele>140.1</ele></trkpt>
-<trkpt lat="61.450278" lon="23.859303"><ele>140.2</ele></trkpt>
+<trkpt lat="61.449981" lon="23.858487"><ele>140.4</ele></trkpt>
+<trkpt lat="61.450000" lon="23.858465"><ele>140.6</ele></trkpt>
+<trkpt lat="61.450080" lon="23.858818"><ele>140.4</ele></trkpt>
 </trkseg></trk>
 </gpx>
