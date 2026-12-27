@@ -160,7 +160,7 @@ There is no single "correct" way to map songs. Some people stick strictly to the
 ### Handy Editing Tricks & Error Panel
 
 - **Split/join & `~`:** Use split/join to fix missed syllables, or add `~` when a syllable slides across notes (like `yo-o`).
-- **Errors panel (bottom-left):** If you moved the very first note, fix the `non-0 first beat` error here so Yass updates `#GAP`. In general, auto-fix solves most problems e.g. with line breaks, though sometimes the song just _has_ short line breaks.s
+- **Errors panel (bottom-left):** If you moved the very first note, fix the `non-0 first beat` error here so Yass updates `#GAP`. In general, auto-fix solves most problems e.g. with line breaks, though sometimes the song just _has_ short line breaks.
 
 </details>
 

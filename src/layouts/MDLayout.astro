@@ -28,9 +28,20 @@ const tocTitle =
   typeof frontmatter.toc === "string" ? frontmatter.toc : "On this page";
 
 let content = await Astro.slots.render("default");
-if (coverTitle || hasToc) {
+if (coverTitle) {
   content = content.replace(/<h1[\s>].*?<\/h1>/s, "");
 }
+
+// Blank out HTML comments (keeping string length) so commented-out <h2> tags are ignored.
+const firstH2 = hasToc
+  ? content
+      .replace(/<!--[\s\S]*?-->/g, (comment) => " ".repeat(comment.length))
+      .match(/(<hr\s*\/?>\s*)?<h2\b/i)
+  : null;
+const splitIndex = firstH2?.index ?? -1;
+const hasHrBeforeH2 = Boolean(firstH2?.[1]);
+const beforeToc = splitIndex >= 0 ? content.slice(0, splitIndex) : "";
+const afterToc = splitIndex >= 0 ? content.slice(splitIndex) : content;
 ---
 
 <Layout
@@ -39,31 +50,57 @@ if (coverTitle || hasToc) {
   coverAlt={frontmatter.coverAlt}
   coverTitle={coverTitle}
 >
-  {hasToc ? (
+  <div
+    class:list={[
+      hasCover ? "pt-5" : "pt-30",
+      hasToc &&
+        "xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,48rem)_minmax(0,1fr)] xl:items-start",
+    ]}
+  >
     <div
       class:list={[
-        "mx-auto max-w-6xl px-5 pb-12",
-        hasCover ? "pt-6" : "pt-24 md:pt-30",
+        "md-content mx-auto w-full max-w-3xl px-5",
+        hasToc ? "pb-12 xl:col-start-2 xl:row-start-1" : "pb-5",
       ]}
     >
-      {!coverTitle && (
-        <h1 class="text-text mb-6 max-w-3xl text-4xl font-bold">{title}</h1>
-      )}
+      <Fragment set:html={beforeToc} />
 
-      <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start lg:gap-10">
+      {hasToc && (
         <nav
           aria-label={tocTitle}
-          class="border-border bg-code-bg/40 mb-8 rounded-xl border p-4 lg:sticky lg:top-26 lg:order-2 lg:mb-0 lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto"
+          class:list={[
+            "border-border mt-6 border-t pt-4 xl:hidden",
+            !hasHrBeforeH2 && "mb-6 border-b pb-4",
+          ]}
         >
-          <h2 class="text-text mb-3 text-xs font-bold tracking-wide uppercase">
+          <p class="text-text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
             {tocTitle}
-          </h2>
-          <ol class="border-border space-y-1 border-l-2 pl-3">
+          </p>
+          <ol>
+            {tocHeadings.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      <Fragment set:html={afterToc} />
+    </div>
+
+    {hasToc && (
+      <aside class="hidden xl:sticky xl:top-28 xl:col-start-3 xl:row-start-1 xl:block xl:max-h-[calc(100dvh-8rem)] xl:overflow-y-auto xl:pr-5 xl:pl-6">
+        <nav aria-label={tocTitle} class="border-border max-w-64 border-l pl-4">
+          <p class="text-text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+            {tocTitle}
+          </p>
+          <ol class="space-y-1.5">
             {tocHeadings.map((h) => (
               <li>
                 <a
                   href={`#${h.slug}`}
-                  class="text-text hover:bg-code-bg focus-visible:ring-primary block rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  class="text-text-muted hover:text-primary block text-xs leading-snug transition-colors"
                 >
                   {h.text}
                 </a>
@@ -71,20 +108,7 @@ if (coverTitle || hasToc) {
             ))}
           </ol>
         </nav>
-
-        <div
-          class="md-content max-w-3xl min-w-0 lg:order-1"
-          set:html={content}
-        />
-      </div>
-    </div>
-  ) : (
-    <div
-      class:list={[
-        "md-content mx-auto max-w-3xl px-5 pb-5",
-        hasCover ? "pt-5" : "pt-30",
-      ]}
-      set:html={content}
-    />
-  )}
+      </aside>
+    )}
+  </div>
 </Layout>
