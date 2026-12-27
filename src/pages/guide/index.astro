@@ -28,7 +28,7 @@ import Layout from "../../layouts/Layout.astro";
         import gpxRoute from "./route.gpx?raw";
 
         const container = document.getElementById("map");
-        if (!container) throw Error("No.");
+        if (!container) throw Error("Container not found.");
         const map = L.map(container);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: "&copy; OpenStreetMap contributors",
