@@ -8,8 +8,10 @@ Tampereen Korkeakoulujen Animaatioiltamat, unofficially shortened as **TaKAi,** 
 
 The club was originally called Herwannan Nykyaikain Teekkarein Animaatioiltamat, but the name was changed during the summer of 2026 to better reflect the club and its members.
 
-<div class="rounded-lg bg-code-bg p-3">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 [&>p]:m-0 [&>p]:flex [&>p]:items-center [&>p]:justify-center [&>p]:rounded-lg [&>p]:border [&>p]:border-border [&>p]:bg-code-bg [&>p]:p-3">
 
-[Check out our rules (in Finnish)](/rules)
+[Our board](/board)
+
+[Our rules (in Finnish)](/rules)
 
 </div>
