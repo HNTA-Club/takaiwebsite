@@ -23,7 +23,7 @@ toc: "Workflow"
 
 _Originally written by Takeshi200 (11.2023). Revised in 2026 for the club's new UltraStar Creator workflow by P1ker1._
 
-Making a karaoke song comes down to preparing clean audio/video, tapping rough syllable timings, refining them in an editor, pitching the notes, and adding a medley. Your first song will probably take a few hours while you get used to the tools, but once it clicks, a TV-size track gets much faster—and first songs don't need to be 100% perfect.
+Making a karaoke song comes down to preparing clean audio/video, tapping rough syllable timings, refining them in an editor, pitching the notes, and adding a medley. Your first song will probably take a few hours while you get used to the tools, but once it clicks, a TV-size track gets much faster. First songs don't need to be 100% perfect.
 
 Open any collapsible section along the way for shortcuts, tips, and troubleshooting.
 
@@ -59,7 +59,7 @@ The club's fork of **UltraStar Creator** handles downloading, file preparation /
 1. **First-time setup:** Launch UltraStar Creator. In the **Welcome to UltraStar Creator** popup, enter your **Creator Name** (auto-fills `#CREATOR`) and pick your **Songs Folder**, then click **Save & Continue**.
 2. **Prepare media & stems:** Click **Prepare Media…** in the left **Song Header** pane (or drag & drop a video/audio file into the window).
    - If FFmpeg or yt-dlp shows **Missing**, click **Check / Download Tools (FFmpeg + yt-dlp)** once.
-   - Choose **New Local File** or **Media URL (yt-dlp)** (e.g. YouTube or [animethemes.moe](https://animethemes.moe/)) for new songs, or **Existing Working Directory** in case you are e.g. returning to tapping after completing the stem separation earlier.
+   - Choose **New Local File** or **Media URL ([`yt-dlp`](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md))** for new songs, or **Existing Working Directory** in case you are e.g. returning to tapping after completing the stem separation earlier.
    - Fill in **Artist \*** and **Title \*** (for TV-size songs, include `(TV)` in the title!), optionally drop artwork into **Cover** / **Background**, and click **Start Processing**. _(The first stem-separation run also downloads the HTDemucs ONNX model automatically.)_
 3. **Prepare lyrics (while processing runs):** In the center **Song Lyrics** pane:
    - Click **Paste** (or `Ctrl+V`) to paste raw lyrics.
@@ -72,21 +72,6 @@ The club's fork of **UltraStar Creator** handles downloading, file preparation /
 
 <details>
 <summary>Tools, BPM, Romaji &amp; UltraStar Creator shortcuts</summary>
-
-### Tools, Inputs & Advanced Settings
-
-- **Portable binaries & stem separation:** **Check / Download Tools (FFmpeg + yt-dlp)** (or **Re-check / Download Tools** under **Advanced Settings**) fetches static `FFmpeg` + `yt-dlp` into `./bin/` on Windows (`gyan.dev` + `yt-dlp.exe`) and Linux (`johnvansickle.com` + `yt-dlp`); on macOS it downloads `yt-dlp_macos` only—install `FFmpeg` with `brew install ffmpeg`. HTDemucs downloads automatically on first run (no Python/Conda needed) and runs in an isolated worker subprocess that exits when done so RAM is freed immediately and **Stop / Cancel** is instant.
-- **Advanced Settings:** Uncheck **Split Vocals & Instrumental (HTDemucs)** if you only want the master `.mp3` and muted `.mp4` (faster). Under **Device**, **Auto (Best available)** is default—switch to **CPU** if DirectML/CoreML misbehaves.
-- **Supported inputs:** Any URL [supported by `yt-dlp`](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) (YouTube, animethemes.moe, etc.; `www.` links without `https://` are normalized automatically), local video (`.mp4`, `.mkv`, `.webm`, `.mov`, `.avi`), lossless/audio (`.flac`, `.wav`, `.opus`, plus `.mp3`, `.ogg`, `.m4a` via **Browse…**), or an **Existing Working Directory** / `.txt` (re-opens headers, `#BPM`, and reverse-parses lyrics and duet tags).
-
-### BPM, Lyrics & Tapping Gotchas
-
-- **BPM detection:** When stems are split, BASS analyzes the isolated **drums stem** first (falling back to the full mix if inconclusive) and normalizes it to roughly 200–400 BPM. Reopening a folder with an existing `.txt` keeps the `.txt`'s `#BPM`.
-- **Japanese / Romaji & mixed lyrics:** For **Japanese / Romaji** (or auto-detected Japanese), kanji/kana convert via the embedded Lindera IPADIC dictionary and romanized Japanese splits into morae, while common English words/lines are protected and hyphenated via `English.txt`. Input macrons/circumflexes (`ā ē ī ō ū`, `â ê î ô û`) follow your **Long vowels** setting while keeping capitalization.
-- **Tuning Romaji output:** Open **Options → Japanese / Romaji** to toggle **Split char** (`•` vs `+`), **Long vowels** (`ASCII (tou)` / `Double (too)` / `Macron (tō)`), **Hatsuon (ん)** (`Attach` / `Standalone`), **Merge diphthongs**, and **Strict mora (split ー)** with a live preview.
-- **Other languages:** Uses dictionary files (`English.txt`, `French.txt`, `German.txt`, `Italian.txt`, `Polish.txt`, `Portuguese.txt`, `Spanish.txt`, `Swedish.txt`). For unknown words or slang, insert `•` (or `+`) manually wherever you want a break.
-- **Finish lyrics before tapping:** Editing text in **Song Lyrics** invalidates the active tapping session (since syllable counts/indices change), so clean up lyrics first.
-- **Artwork & Monitor gotchas:** Dropping an image directly onto the **Cover** or **Background** box always assigns it to that slot; dropping anywhere else auto-saves near-square images as **Cover** (`[CO].jpg`) and prompts for wide images. Switching **Monitor** to **Vocals** or **Inst** only changes what you hear while tapping—`#MP3` always stays on the full mix.
 
 ### UltraStar Creator Shortcuts
 
@@ -102,6 +87,21 @@ The club's fork of **UltraStar Creator** handles downloading, file preparation /
 | `F5`                 | **Refresh Media** (re-scans folder after manual file edits) |
 | `Ctrl+Q`             | Quit (prompts to save if a song, job, or lyrics are loaded) |
 
+### Tools, Inputs & Advanced Settings
+
+- **Advanced Settings:** Uncheck **Split Vocals & Instrumental (HTDemucs)** if you only want the master `.mp3` and muted `.mp4` (faster). Under **Device**, **Auto (Best available)** is default. Switch to **CPU** if DirectML/CoreML misbehaves.
+- **Supported inputs:** Any URL [supported by `yt-dlp`](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) (YouTube, animethemes, etc.; `www.` links without `https://` are normalized automatically), local video (`.mp4`, `.mkv`, `.webm`, `.mov`, `.avi`), lossless/audio (`.flac`, `.wav`, `.opus`, plus `.mp3`, `.ogg`, `.m4a` via **Browse…**), or an **Existing Working Directory** / `.txt` (re-opens headers, `#BPM`, and reverse-parses lyrics and duet tags).
+- **Portable binaries & stem separation:** **Check / Download Tools (FFmpeg + yt-dlp)** (or **Re-check / Download Tools** under **Advanced Settings**) fetches static `FFmpeg` + `yt-dlp` into `./bin/` on Windows (`gyan.dev` + `yt-dlp.exe`) and Linux (`johnvansickle.com` + `yt-dlp`); on macOS it downloads `yt-dlp_macos` only—install `FFmpeg` with `brew install ffmpeg`. HTDemucs downloads automatically on first run (no Python/Conda needed) and runs in an isolated worker subprocess that exits when done so RAM is freed immediately and **Stop / Cancel** is instant.
+
+### BPM, Lyrics & Tapping Gotchas
+
+- **BPM detection:** When stems are split, BASS analyzes the isolated **drums stem** first (falling back to the full mix if inconclusive) and normalizes it to roughly 200–400 BPM. Reopening a folder with an existing `.txt` keeps the `.txt`'s `#BPM`.
+- **Japanese / Romaji & mixed lyrics:** For **Japanese / Romaji** (or auto-detected Japanese), kanji/kana convert via the embedded Lindera IPADIC dictionary and romanized Japanese splits into morae, while common English words/lines are protected and hyphenated via `English.txt`. Input macrons/circumflexes (`ā ē ī ō ū`, `â ê î ô û`) follow your **Long vowels** setting while keeping capitalization.
+- **Tuning Romaji output:** Open **Options → Japanese / Romaji** to toggle **Split char** (`•` vs `+`), **Long vowels** (`ASCII (tou)` / `Double (too)` / `Macron (tō)`), **Hatsuon (ん)** (`Attach` / `Standalone`), **Merge diphthongs**, and **Strict mora (split ー)** with a live preview.
+- **Other languages:** Uses dictionary files (`English.txt`, `French.txt`, `German.txt`, `Italian.txt`, `Polish.txt`, `Portuguese.txt`, `Spanish.txt`, `Swedish.txt`). For unknown words or slang, insert `•` (or `+`) manually wherever you want a break.
+- **Finish lyrics before tapping:** Editing text in **Song Lyrics** invalidates the active tapping session (since syllable counts/indices change), so clean up lyrics first.
+- **Artwork & Monitor gotchas:** Dropping an image directly onto the **Cover** or **Background** box always assigns it to that slot; dropping anywhere else auto-saves near-square images as **Cover** (`[CO].jpg`) and prompts for wide images. Switching **Monitor** to **Vocals** or **Inst** only changes what you hear while tapping. `#MP3` always stays on the full mix.
+
 ### Files & Headers Written Automatically
 
 Inside `<Songs Folder>/<Artist> - <Title>/`, USC outputs:
@@ -113,21 +113,19 @@ Inside `<Songs Folder>/<Artist> - <Title>/`, USC outputs:
 - `<Artist> - <Title> [CO].jpg` / `[BG].jpg` (`#COVER` / `#BACKGROUND`, when artwork is added)
 - `<Artist> - <Title>.txt` (UTF-8) with `#TITLE`, `#ARTIST`, `#BPM`, `#MP3`, plus `#LANGUAGE`, `#GENRE`, `#YEAR`, `#CREATOR`, `#INSTRUMENTAL`, `#VOCALS`, `#COVER`, `#BACKGROUND`, `#VIDEO`, `#GAP` (from first tapped note, rounded to 10 ms), and duet tags when present.
 
-> **Old V. 1.0 workarounds are obsolete:** You no longer need to reset pitch `64 → 24` (USC writes `0`), fix length `0 → 1` (clamped to `>= 1`), or rename draft `.txt` files to `.bak`. Only `#TAGS`, `#VIDEOGAP`, `#PREVIEWSTART`, `#MEDLEYSTARTBEAT`/`#MEDLEYENDBEAT`, `#START`, and `#END` are left outside USC.
-
 </details>
 
 ---
 
 ## Step 2: Refine Timing (Yass Reloaded)
 
-This is where most of your song-making time goes—turning rough taps into crisp, singable timing.
+Yass is used to fine-tune your initial tappings. You can also adjust the pitch of notes there, though we recommend you to set the initial pitch using Ultrastar_pitch on Step 3 after which you can fine-tune it again using Yass.
 
 1. Open **Yass Reloaded**, go to **File → Set Library**, and select your songs folder.
 2. Refresh if needed, select your song, and click **Edit Song** _(operating full-screen makes life easier)_.
-3. **Audio & waveform:** Yass Reloaded automatically finds and displays the isolated vocal track (`[Vocals].mp3`) by default.
-4. Line each note up to the vocals—**start each syllable only when you first clearly hear the vowel**—using `Ctrl` / `Alt` / `Shift` + Arrow keys (or the mouse) and `Space` / `P` / `B` / `N` to listen.
-5. **Save frequently** (at least after every line) in case Yass crashes.
+3. **Audio & waveform:** Yass Reloaded automatically finds and displays the isolated vocal track (`[Vocals].mp3`) by default. Enabling the waveform helps you with lining up notes. Yuo can do it on `Extras` > `Preferences` > `Advanced` > `Debug` > Checkbox for `Show waveform`
+4. Line each note up to the vocals using `Ctrl` / `Alt` / `Shift` + Arrow keys (or the mouse) and `Space` / `P` / `B` / `N` to listen. When working with quadrupled BPM, *_start each syllable only when you first clearly hear the vowel_.
+5. **Save frequently**. Yass Reloaded also saves a `.txt.bak` file periodically which can be used to salvage your work in case of a crash.
 
 <details>
 <summary>Yass Reloaded shortcuts, timing rules &amp; error panel</summary>
@@ -142,20 +140,27 @@ This is where most of your song-making time goes—turning rough taps into crisp
 | `Ctrl` + `A`                       | Select all notes in the row                                               |
 | `Space`                            | Play audio over selected note(s) (or from cursor if no note selected).    |
 | `P`                                | Play audio for the current line.                                          |
-| `B` / `Shift+B`                    | Play audio right **before** the selection (`Shift` for a wider window).   |
-| `N` / `Shift+N`                    | Play audio right **after** the selection (`Shift` for a wider window).    |
+| `B`                                | Play audio right **before** the selection                                 |
+| `N`                                | Play audio right **after** the selection                                  |
 | `F4`                               | Toggle inline lyric editing mode (top-right lyrics panel).                |
 | `Ctrl` (+ `Shift`) + `Up` / `Down` | Move the selected notes **up or down** (for an octave) in the pitch lane. |
 
 ### Two Schools of Mapping
 
-There is no single "correct" way to map songs. Some people stick strictly to the vocal melody which sounds more like the original singer, while others stick more strictly to the tempo e.g. by aiming to start notes on the beat. The former is truer to the singer's performance and is relatively simple to map following the waveform of the `#VOCALS` track. On the flipside it doesn't look nearly as clean.
+There is no single "correct" way to map songs. In TaKAi, though, there are two schools: Some people stick strictly to the vocal melody while others stick more strictly to the tempo e.g. by aiming to start notes on the beat. In the table below you can see an opinionated comparison of the two:
+
+| Feature                                             | Vocal-first mapping                                                                     | Tempo-first mapping                                             |
+| :-------------------------------------------------- | :-------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| Follows the singer's performance                    | More closely                                                                            | Less closely                                                    |
+| Visually clarity                                    | Less visually clean (more variance between the length of bars)                          | More visually clean                                             |
+| Conversion to other formats, e.g. MusicXML / sheets | A nightmare                                                                             | Somewhat doable                                                 |
+| Ease of mapping                                     | Easier with a high BPM when using the waveform of the Vocals track as the ground truth. | Harder, though also more forgiving, especially with a lower BPM |
 
 ### Timing Rules of Thumb
 
 - **Start on the vowel:** Especially at quadruple BPM, start the note when you first clearly hear the **vowel**—consonants (like the `k` in `ko`) usually lack pitch, so starting on the vowel gives better scoring and easier singing.
 - **Gaps between notes:** Leave at least **1 beat** between syllables inside the same word, and aim for **2–4 beats** between separate words (even on fast songs, try for at least 2 beats so singers can separate words and breathe).
-- **Don't chase perfection:** At quadruple BPM, 1 beat is tiny—**80–90% accuracy is already very singable**.
+- **Don't chase perfection:** At quadruple BPM, 1 beat is tiny—**80–90% accuracy is already very singable**. When in doubt, make the note a bit easier/shorter.
 
 ### Handy Editing Tricks & Error Panel
 
@@ -168,7 +173,7 @@ There is no single "correct" way to map songs. Some people stick strictly to the
 
 ## Step 3: Pitching (UltraStar Pitch)
 
-1. Run **UltraStar Pitch** on your timed `.txt` file. It produces a separate pitched `.txt` file.
+1. Run **UltraStar Pitch** on your timed `.txt` file. It produces a separate pitched `.txt` file. For simplicity's sake, we recommend using v1.
 2. Open the newly generated pitched `.txt`, press **`Ctrl+A`**, **`Ctrl+C`**, then open your active `.txt`, press **`Ctrl+A`**, **`Ctrl+V`**, and save.
 3. Tab back into **Yass Reloaded** and press **`F5`** to refresh.
 
@@ -196,12 +201,11 @@ There is no single "correct" way to map songs. Some people stick strictly to the
 
 ### TaKAi's Medley Rules & Optional Polish
 
-- **Short-song mode (2 min 30 s):** At HNTA's Friday karaoke nights, anything over **2 min 30 s** counts as a "long" song (1 per evening). For long songs, consider setting the medley to a sub-2.5-minute playable cut instead of just one chorus.
+- **Short-song mode (2 min 30 s):** At TaKAi's Friday karaoke nights, anything over **2 min 30 s** counts as a "long" song (1 per evening). For long songs, consider setting the medley to a sub-2.5-minute playable cut instead of just one chorus.
 - **Special note types (in Yass Reloaded or `.txt`):**
   - `*` — **Star / Golden note** (extra bonus points, e.g. climaxes or standout held notes)
   - `R` — **Rap note** (pitch ignored, rhythm/length still scored)
   - `F` — **Freestyle / Silent note** (lyrics visible, unscored—useful for overlapping backing vocals)
-- **Page breaks (`-`):** Aim for a break at least 4 beats before the next line starts (or closer to the middle if the gap is over 10 beats).
 - **Quick header sanity check:** Confirm `#TITLE` has `(TV)` for TV-size songs and `#YEAR` matches when the song/anime released (not the current year).
 
 </details>
