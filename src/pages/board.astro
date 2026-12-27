@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+
+// Each entry in src/data/board.yaml is one year's board; show the latest.
+const boards = await getCollection("board");
+const current = boards.reduce((latest, board) =>
+  Number(board.id) > Number(latest.id) ? board : latest,
+);
+---
+
+<Layout title="Board">
+  <div class="md-content mx-auto max-w-3xl px-5 pt-30 pb-5">
+    <h1>Board</h1>
+    <p>
+      The Board is made of up to nine elected members and assisted by numerous
+      officials.
+    </p>
+
+    <h2>TaKAi board {current.id}</h2>
+    <ul>
+      {
+        current.data.members.map((member) => (
+          <li>
+            <p>
+              <strong>{member.name}</strong>
+            </p>
+            <p>{member.role}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p>
+      If you would like to join the next board, or start helping the club
+      immediately as an official, contact any member of the board on Discord or
+      campus.
+    </p>
+  </div>
+</Layout>
