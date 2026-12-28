@@ -11,7 +11,7 @@ layout: ../layouts/MDLayout.astro
 Yhdistyksen nimi on Herwannan Nykyaikain Teekkarein Animaatioiltamat, näissä
 säännöissä siitä käytetään nimitystä kerho. Kerho on perustettu 09.11.2005, ja
 kerhon virallinen kieli on suomi. Kerhon kotipaikka on Tampere. Kerhon nimestä
-voidaan käyttää epävirallisia lyhenteitä HeNTAi tai HNTA. 
+voidaan käyttää epävirallisia lyhenteitä HeNTAi tai HNTA.
 
 ## 2§ Tarkoitus ja toiminta
 
@@ -39,7 +39,7 @@ muiden yhdistysten tai kerhojen sekä oppilaitosten oppilaskuntien kanssa.
 
 Kerhon jäseniä ovat varsinaiset jäsenet, kannatusjäsenet, kunniajäsenet sekä
 kunniapuheenjohtajat. Kerho pitää jäsenistään jäsenluetteloa, josta ilmenee
-jäsenen koko nimi ja kotipaikka. 
+jäsenen koko nimi ja kotipaikka.
 
 Kerhon varsinaiseksi jäseneksi voidaan hyväksyä kerhon toiminnasta kiinnostunut
 henkilö, jolla on opiskeluoikeus jossain Tampereen korkeakouluista ja on
@@ -54,7 +54,7 @@ ansioitunut kerhon toiminnassa tai muuten merkittävästi edesauttanut sen
 pyrkimyksiä. Kuitenkin kunniapuheenjohtajaksi voidaan kutsua ainoastaan
 henkilö, joka on toiminut kerhon puheenjohtajana. Esityksen kunniajäsenyydestä
 tai kunniapuheenjohtajuudesta tekee kerhon hallitus tai jäsenryhmä, jonka
-suuruus on vähintään viisi (5) jäsentä. 
+suuruus on vähintään viisi (5) jäsentä.
 
 Liittymismaksun suuruudesta päättää kerhon syyskokous. Uudet varsinaiset ja
 kannatusjäsenet ovat kuluvalta kalenterivuodelta vuosimaksusta tai
@@ -85,10 +85,10 @@ menettelyllään kerhossa tai sen ulkopuolella huomattavasti vahingoittanut
 kerhoa tai ei enää täytä laissa taikka kerhon säännöissä mainittuja jäsenyyden
 ehtoja.
 
-Yhdistyksen jäsenelle voidaan kohdistaa kurinpitotoimia, mikäli tämä on 
+Yhdistyksen jäsenelle voidaan kohdistaa kurinpitotoimia, mikäli tämä on
 menettelyllään yhdistyksessä tai sen ulkopuolella huomattavasti vahingoittanut
 yhdistyksen tai sen jäsenten mainetta tai hyvinvointia. Kurinpitotoimina voidaan
-käyttää porttikieltoa määräajaksi kerhon järjestämiin tilaisuuksiin tai 
+käyttää porttikieltoa määräajaksi kerhon järjestämiin tilaisuuksiin tai
 kerhohuoneelle sekä kerhon etänä tapahtuvaan toimintaan ja keskustelualustoille,
 esimerkiksi Discord-palveluun. Päätösvalta kurinpitotoimien käyttämisessä on
 yhdistyksen hallituksella.
@@ -107,7 +107,7 @@ Kevätkokous pidetään maalis-toukokuussa ja siinä käsitellään seuraavat as
 
 1. Kokouksen avaus.
 2. Valitaan kokouksen puheenjohtaja, sihteeri, kaksi pöytäkirjantarkastajaa ja
-tarvittaessa kaksi ääntenlaskijaa.
+   tarvittaessa kaksi ääntenlaskijaa.
 3. Todetaan kokouksen laillisuus ja päätösvaltaisuus.
 4. Hyväksytään kokouksen työjärjestys.
 5. Esitetään tilinpäätös, vuosikertomus ja toiminnantarkastajan lausunto.
@@ -136,7 +136,7 @@ pidettävä kahden (2) viikon kuluessa vaatimuksen jättämisestä hallitukselle
 Kerhon hallituksen on ilmoitettava kerhon kokouksista vähintään viisi (5)
 arkipäivää ennen kokousta jäsenistön sähköpostitiedotteessa.
 
-Kerhon kokous on päätösvaltainen, jos se on sääntöjen mukaisesti koolle kutsuttu.  
+Kerhon kokous on päätösvaltainen, jos se on sääntöjen mukaisesti koolle kutsuttu.
 
 ## 7§ Päätöksenteko
 
@@ -180,12 +180,12 @@ muiden jäsenten tehtävät.
 
 Hallituksen tehtävänä on:
 
-* johtaa kerhon toimintaa ja hoitaa sen taloutta ja omaisuutta,
-* valmistella kerhon kokouksissa esille tulevat asiat ja toimeenpanna niissä
+- johtaa kerhon toimintaa ja hoitaa sen taloutta ja omaisuutta,
+- valmistella kerhon kokouksissa esille tulevat asiat ja toimeenpanna niissä
   tehdyt päätökset,
-* laatia ehdotus toimintakertomukseksi ja tilinpäätökseksi sekä
+- laatia ehdotus toimintakertomukseksi ja tilinpäätökseksi sekä
   toimintasuunnitelmaksi ja talousarvioksi,
-* kutsua kerhon kokoukset koolle ja päättää muista asioista, joita ei ole
+- kutsua kerhon kokoukset koolle ja päättää muista asioista, joita ei ole
   määrätty kerhon kokouksen päätettäväksi.
 
 Hallituksen kokouksen kutsuu koolle hallituksen puheenjohtaja, hänen estyneenä
@@ -217,7 +217,7 @@ Perustellusta syystä kerhon kokous tai kerhon hallitus voi vapauttaa
 toimihenkilön tai -kunnan tehtävästään kesken toimikauden, jolloin
 kokouskutsussa on mainittava asiasta. Tehtävästä vapautetun henkilön tai
 toimikunnan tilalle voidaan tarvittaessa valita uusi jäljellä olevaksi
-toimikaudeksi. 
+toimikaudeksi.
 
 Kerhon hallitus ei voi kumota kerhon kokouksen toimikuntia ja -henkilöitä
 koskevia sääntöjä ja määräyksiä eikä vapauttaa tehtävistään kerhon kokouksen
@@ -237,7 +237,7 @@ asiakirjat ja toiminnantarkastuskertomus kerhon hallitukselle viimeistään kaht
 
 Jos tilinpäätöksen vahvistamisesta päätetään kerhon kokouksessa, tilinpäätös ja
 toimintakertomus on annettava tilintarkastajalle viimeistään kuukautta ennen
-tätä kokousta. 
+tätä kokousta.
 
 Tilintarkastuskertomus on luovutettava kerhon hallitukselle viimeistään kaksi
 viikkoa ennen sitä kokousta, jossa tilinpäätös on esitettävä vahvistettavaksi.

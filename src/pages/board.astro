@@ -13,21 +13,20 @@ const current = boards.reduce((latest, board) =>
   <div class="md-content mx-auto max-w-3xl px-5 pt-30 pb-5">
     <h1>Board</h1>
     <p>
-      The board is made of up to nine elected members and assisted by numerous officials.
+      The board is made of up to nine elected members and assisted by numerous
+      officials.
     </p>
 
     <h2>TaKAi board {current.id}</h2>
     <ul>
-      {
-        current.data.members.map((member) => (
-          <li>
-            <p>
-              <strong>{member.name}</strong>
-            </p>
-            <p>{member.role}</p>
-          </li>
-        ))
-      }
+      {current.data.members.map((member) => (
+        <li>
+          <p>
+            <strong>{member.name}</strong>
+          </p>
+          <p>{member.role}</p>
+        </li>
+      ))}
     </ul>
 
     <p>

@@ -3,6 +3,7 @@ layout: ../layouts/MDLayout.astro
 coverImage:
 coverAlt: "Club activities"
 ---
+
 # Events
 
 TaKAi hosts and participates in many different events. Events hosted by us are announced in our Discord and can also be found on [TREY Calendar](https://treykalenteri.fi/).
@@ -29,4 +30,5 @@ You can find us in many events organized by the university and TREY, be it overa
 Even if we are not in the hosting role, our members can often be found among the participants.
 
 ### Events with other clubs
+
 We are always interested in collaborating with other clubs. In the past we have done events with Excalibur, Modeemi, Tahra and others. If you are a board member of a different club and would like to do an event with us, please contact the board.
