@@ -82,7 +82,7 @@ const year = new Date().getFullYear();
                 {menuLinks.map((item) => (
                   <a
                     href={item[0]}
-                    class="hover:text-primary text-center font-semibold text-xl"
+                    class="hover:text-primary text-center font-semibold"
                   >
                     {item[1]}
                   </a>
@@ -131,8 +131,8 @@ const year = new Date().getFullYear();
         <slot />
       </main>
       <footer class="bg-border text-text flex-none p-5">
-        <div class="text-center mx-auto md:max-w-344">
-          &copy; {year} TaKAi Board. Server infrastructure kindly provided by{" "}
+        <div class="mx-auto md:max-w-344">
+          &copy; {year} TaKAi board. Server infrastructure kindly provided by{" "}
           <a
             href="https://modeemi.fi/"
             class="hover:text-primary-strong underline underline-offset-2"
