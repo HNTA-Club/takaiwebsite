@@ -85,7 +85,7 @@ function TableRow<K extends string>({
 
   // A stacked card below md and a grid row above md.
   return (
-    <div className="border-border/60 hover:bg-code-bg/60 flex flex-col border-b p-3.5 transition-colors [contain-intrinsic-size:auto_48px] [content-visibility:auto] last:border-b-0 md:grid md:grid-cols-(--columns) md:p-0">
+    <div className="border-border/60 hover:bg-code-bg/60 flex flex-col border-b p-3.5 transition-colors last:border-b-0 md:grid md:grid-cols-(--columns) md:p-0">
       {renderCells(highlighted)}
     </div>
   );
