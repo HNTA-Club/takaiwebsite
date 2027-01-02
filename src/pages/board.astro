@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const year = 2026;
+
+/**
+ * Members are shown in the order they are listed. The order should be
+ * 1. President
+ * 2. Vice-President
+ * 3. Board Members
+ * 4. Officials
+ * 5. Alphabetical by role when tied
+ */
+const members = [
+  { name: "Dralyon", role: "President" },
+  { name: "xBlueViruX", role: "Vice-president & Comms Commissar" },
+  { name: "MegaGiganium", role: "Secretary, Karaoke Master" },
+  { name: "Olson", role: "Treasurer, Member Responsible" },
+  { name: "ZoroarKills", role: "Clubroom Fairy" },
+  { name: "Erufailon4", role: "Ultimate Host" },
+  { name: "The_Anthony", role: "IT Responsible" },
+  { name: "Rextension", role: "Fuksi Responsible" },
+  { name: "vasu", role: "Event official" },
+  { name: "Lahu", role: "Textile official" },
+  { name: "Spaketti", role: "Helper official" },
+  { name: "QuackQuack", role: "Helper official" },
+  { name: "Tuyakbay", role: "Karaoke goon" },
+  { name: "p1ker1", role: "Karaoke engineer" },
+  { name: "kashikoma", role: "IT official" },
+  { name: "kulmikas", role: "Karaoke engineer" },
+  { name: "niko", role: "IT official" },
+];
+---
+
+<Layout title="Board">
+  <div class="md-content mx-auto max-w-3xl px-5 pt-30 pb-5">
+    <h1>Board</h1>
+    <p>
+      The board is made of up to nine elected members and assisted by numerous
+      officials.
+    </p>
+
+    <h2>TaKAi board {year}</h2>
+    <ul>
+      {members.map((member) => (
+        <li>
+          <p>
+            <strong>{member.name}</strong>
+          </p>
+          <p>{member.role}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p>
+      If you would like to join the next board, or start helping the club
+      immediately as an official, contact any member of the board on Discord or
+      campus.
+    </p>
+  </div>
+</Layout>
