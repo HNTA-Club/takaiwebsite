@@ -14,7 +14,10 @@ import { SortHeaders } from "./SortHeaders";
 import { buildHighlightRegex, normalizeText, toSearchTokens } from "./search";
 import type { Column, SortState } from "./types";
 
-const BATCH_SIZE = 25;
+const BATCH_SIZE = 50;
+
+/** Estimated row height */
+const ROW_HEIGHT_PX = 48;
 
 const COLLATOR = new Intl.Collator("en", {
   sensitivity: "base",
@@ -85,7 +88,7 @@ function TableRow<K extends string>({
 
   // A stacked card below md and a grid row above md.
   return (
-    <div className="border-border/60 hover:bg-code-bg/60 flex flex-col border-b p-3.5 transition-colors [contain-intrinsic-size:auto_48px] [content-visibility:auto] last:border-b-0 md:grid md:grid-cols-(--columns) md:p-0">
+    <div className="border-border/60 hover:bg-code-bg/60 flex flex-col border-b p-3.5 transition-colors last:border-b-0 md:grid md:grid-cols-(--columns) md:p-0">
       {renderCells(highlighted)}
     </div>
   );
@@ -121,6 +124,11 @@ export function DataTable<K extends string>({
     return sortRows(filtered, columns, sort);
   }, [rows, columns, query, sort]);
   const shown = sorted.slice(0, visibleCount);
+
+  const batches: Record<K, string>[][] = [];
+  for (let i = 0; i < shown.length; i += BATCH_SIZE) {
+    batches.push(shown.slice(i, i + BATCH_SIZE));
+  }
 
   // Once the current batches have rendered, add the next one.
   useEffect(() => {
@@ -184,14 +192,23 @@ export function DataTable<K extends string>({
         >
           <SortHeaders columns={columns} sort={sort} onSort={handleSort} />
 
-          {shown.map((row, i) => (
-            // Index keys are fine here: rows hold no state of their own.
-            <MemoTableRow
+          {batches.map((batch, i) => (
+            <div
               key={i}
-              row={row}
-              query={query}
-              renderCells={children}
-            />
+              className="border-border/60 border-b [content-visibility:auto] last:border-b-0"
+              style={{
+                containIntrinsicSize: `auto ${batch.length * ROW_HEIGHT_PX}px`,
+              }}
+            >
+              {batch.map((row, j) => (
+                <MemoTableRow
+                  key={j}
+                  row={row}
+                  query={query}
+                  renderCells={children}
+                />
+              ))}
+            </div>
           ))}
         </div>
       )}
