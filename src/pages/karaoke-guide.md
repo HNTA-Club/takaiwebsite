@@ -1,14 +1,15 @@
 ---
 layout: ../layouts/MDLayout.astro
-toc: "Workflow"
+tableOfContentsTitle: "Workflow"
 ---
 
 # How to Make a Karaoke Song
 
 <!--
   Authoring convention for this guide:
-  - Set `toc: "Workflow"` in frontmatter so MDLayout renders a sticky sidebar
-    from every `##` heading automatically.
+  - Set `tableOfContentsTitle: "Workflow"` in frontmatter so MDLayout renders a table of
+    contents from every `##` heading automatically (right margin on wide
+    screens, below the title otherwise).
   - Wrap extra detail blocks in:
       <details>
       <summary>Descriptive title</summary>
