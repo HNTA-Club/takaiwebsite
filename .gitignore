@@ -22,3 +22,36 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# media files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.avif
+*.svg
+*.ico
+*.bmp
+*.tif
+*.tiff
+*.heic
+*.mp4
+*.m4v
+*.webm
+*.mov
+*.mkv
+*.avi
+
+# documents
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.odt
+*.ods
+*.odp
+*.rtf

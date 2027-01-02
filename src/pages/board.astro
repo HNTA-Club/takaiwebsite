@@ -1,12 +1,35 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 
-// Each entry in src/data/board.yaml is one year's board; show the latest.
-const boards = await getCollection("board");
-const current = boards.reduce((latest, board) =>
-  Number(board.id) > Number(latest.id) ? board : latest,
-);
+const year = 2026;
+
+/**
+ * Members are shown in the order they are listed. The order should be
+ * 1. President
+ * 2. Vice-President
+ * 3. Board Members
+ * 4. Officials
+ * 5. Alphabetical by role when tied
+ */
+const members = [
+  { name: "Dralyon", role: "President" },
+  { name: "xBlueViruX", role: "Vice-president & Comms Commissar" },
+  { name: "MegaGiganium", role: "Secretary, Karaoke Master" },
+  { name: "Olson", role: "Treasurer, Member Responsible" },
+  { name: "ZoroarKills", role: "Clubroom Fairy" },
+  { name: "Erufailon4", role: "Ultimate Host" },
+  { name: "The_Anthony", role: "IT Responsible" },
+  { name: "Rextension", role: "Fuksi Responsible" },
+  { name: "vasu", role: "Event official" },
+  { name: "Lahu", role: "Textile official" },
+  { name: "Spaketti", role: "Helper official" },
+  { name: "QuackQuack", role: "Helper official" },
+  { name: "Tuyakbay", role: "Karaoke goon" },
+  { name: "p1ker1", role: "Karaoke engineer" },
+  { name: "kashikoma", role: "IT official" },
+  { name: "kulmikas", role: "Karaoke engineer" },
+  { name: "niko", role: "IT official" },
+];
 ---
 
 <Layout title="Board">
@@ -17,9 +40,9 @@ const current = boards.reduce((latest, board) =>
       officials.
     </p>
 
-    <h2>TaKAi board {current.id}</h2>
+    <h2>TaKAi board {year}</h2>
     <ul>
-      {current.data.members.map((member) => (
+      {members.map((member) => (
         <li>
           <p>
             <strong>{member.name}</strong>
